@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TCF Canada French — Roadmap to NCLC 7</title>
+<meta name="description" content="An original French learning site for the TCF Canada exam: a staged roadmap from Orientation to B2, a listening lab, a pronunciation tool, and a practice notebook." />
+<style>
+  :root{
+    --paper:#f6f1e7; --paper-2:#efe7d8; --card:#fdfaf3; --ink:#21241f; --ink-2:#565a50;
+    --line:#ddd2bd; --accent:#b03a26; --accent-ink:#ffffff; --accent-soft:#f3ddd4;
+    --good:#2e6b3e; --good-soft:#dde8d8; --bad:#a83226; --bad-soft:#f2d9d2;
+    --gold:#8a6d1f; --shadow:0 1px 2px rgba(60,45,20,.08),0 8px 24px rgba(60,45,20,.07);
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#171511; --paper-2:#1f1c16; --card:#221f19; --ink:#ece4d3; --ink-2:#b3ab97;
+      --line:#3a352a; --accent:#e0684e; --accent-ink:#1c120d; --accent-soft:#3d2720;
+      --good:#8fc79b; --good-soft:#24351f; --bad:#ef9a8a; --bad-soft:#3d231d;
+      --gold:#d3af5e; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button,select,summary{min-height:2.5rem}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .wordmark{font-family:var(--serif);font-weight:700;font-size:1.12rem;letter-spacing:.01em;white-space:nowrap}
+  .wordmark em{color:var(--accent);font-style:normal}
+  nav.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  nav.tabs button{
+    border:1px solid transparent;background:transparent;padding:8px 14px;border-radius:999px;
+    font-size:.95rem;color:var(--ink-2);min-height:2.5rem;
+  }
+  nav.tabs button:hover{color:var(--ink);border-color:var(--line)}
+  nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 8px}
+  .hero .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 12px}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,5.6vw,3.5rem);
+    line-height:1.12;margin:0 0 16px;max-width:17ch;
+  }
+  .hero h1 i{color:var(--accent)}
+  .hero p.lede{font-size:1.12rem;color:var(--ink-2);max-width:62ch;margin:0 0 26px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 18px;min-width:138px;box-shadow:var(--shadow);
+  }
+  .stat b{font-family:var(--serif);font-size:1.55rem;font-weight:600;display:block;line-height:1.1}
+  .stat span{font-size:.83rem;color:var(--ink-2)}
+  .exam-strip{
+    margin:30px 0 6px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+    padding:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .exam-strip div b{font-family:var(--serif);font-size:1.05rem;display:block}
+  .exam-strip div span{font-size:.88rem;color:var(--ink-2);display:block;line-height:1.45}
+  .exam-strip div .target{color:var(--accent);font-weight:700}
+
+  section.view{display:none;padding:34px 0 70px;scroll-margin-top:90px}
+  .lesson{scroll-margin-top:90px}
+  section.view.active{display:block}
+  h2.section-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3.6vw,2.2rem);margin:0 0 8px;line-height:1.2}
+  .section-sub{color:var(--ink-2);max-width:64ch;margin:0 0 28px}
+
+  /* ---------- roadmap ---------- */
+  .road{position:relative;margin:0;padding:0;list-style:none}
+  .road::before{
+    content:"";position:absolute;left:27px;top:14px;bottom:14px;width:2px;background:var(--line);
+  }
+  .stage{position:relative;padding:0 0 18px 76px}
+  .stage .node{
+    position:absolute;left:0;top:2px;width:56px;height:56px;border-radius:50%;
+    background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:1rem;z-index:1;text-align:center;line-height:1.05;padding:2px;
+  }
+  .stage.done .node{background:var(--good);border-color:var(--good);color:#fff}
+  @media (prefers-color-scheme:dark){.stage.done .node{color:#10160f}}
+  .stage-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:20px 22px;width:100%;text-align:left;display:block;transition:border-color .15s ease;
+  }
+  .stage-card:hover{border-color:var(--accent)}
+  .stage-card .meta{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .stage-card h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:4px 0 6px;line-height:1.2}
+  .stage-card p{margin:0 0 12px;color:var(--ink-2)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-2);background:var(--paper)}
+  .stage-card .foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:.88rem;color:var(--ink-2)}
+  .stage-card .foot .open{color:var(--accent);font-weight:700}
+  .stage-card .foot .done-tag{color:var(--good);font-weight:700}
+
+  /* ---------- lesson ---------- */
+  .lesson{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px}
+  .lesson[hidden]{display:none}
+  .lesson .meta{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .lesson h3{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.3rem);font-weight:500;margin:6px 0 10px;line-height:1.15}
+  .lesson h4{font-family:var(--serif);font-size:1.25rem;margin:30px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+  .lesson h4:first-of-type{border-top:none;padding-top:0}
+  .lesson p{max-width:68ch}
+  .lesson .point{margin:0 0 14px;max-width:68ch}
+  .lesson .point b{font-family:var(--serif)}
+  .fr{font-family:var(--serif)}
+  .examples{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .examples li{
+    display:flex;gap:14px;align-items:flex-start;background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;padding:13px 16px;
+  }
+  .examples .txt{flex:1;min-width:0}
+  .examples .txt .f{font-family:var(--serif);font-size:1.08rem;display:block}
+  .examples .txt .e{color:var(--ink-2);font-size:.93rem;display:block}
+  .listen-btn{
+    flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:7px 14px;font-size:.86rem;font-weight:600;min-height:2.5rem;
+  }
+  .listen-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .vocab li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .vocab .f{font-family:var(--serif);font-weight:700;display:block}
+  .vocab .e{color:var(--ink-2);font-size:.92rem;display:block}
+
+  /* quiz */
+  .quiz-q{margin:0 0 22px}
+  .quiz-q p.q{font-weight:600;margin:0 0 10px;max-width:68ch}
+  .quiz-q .opts{display:grid;gap:8px;max-width:640px}
+  .quiz-q .opts button{
+    text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:11px 15px;min-height:2.75rem;
+  }
+  .quiz-q .opts button:hover:not(:disabled){border-color:var(--accent)}
+  .quiz-q .opts button.right{background:var(--good-soft);border-color:var(--good);font-weight:700}
+  .quiz-q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+  .quiz-q .why{display:none;margin:10px 0 0;color:var(--ink-2);font-size:.94rem;max-width:64ch}
+  .quiz-q .why.show{display:block}
+  .quiz-result{font-family:var(--serif);font-size:1.15rem;margin:6px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);
+    color:var(--paper);border-radius:999px;padding:10px 20px;font-weight:600;min-height:2.75rem;
+  }
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+  .btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+  /* ---------- tools (listening / speak) ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+  .drill-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:22px}
+  .drill-list button{
+    text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  }
+  .drill-list button:hover{border-color:var(--accent)}
+  .drill-list button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .drill-list .lvl{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;display:block}
+  .drill-list .ttl{font-family:var(--serif);font-weight:700;font-size:1.05rem;display:block;margin:2px 0}
+  .drill-list .sub{font-size:.87rem;color:var(--ink-2);display:block}
+  .drill-list .tick{color:var(--good);font-weight:700;font-size:.85rem}
+  .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:18px 0}
+  .field{display:grid;gap:5px}
+  .field label{font-size:.83rem;font-weight:700;color:var(--ink-2)}
+  .field select,.field input[type="range"]{accent-color:var(--accent)}
+  select{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%;
+  }
+  input[type="range"]{width:170px;height:2.5rem}
+  .toggle{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--paper);
+    border-radius:999px;padding:8px 16px;font-weight:600;min-height:2.75rem;
+  }
+  .toggle .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink-2);flex:none}
+  .toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  .toggle[aria-pressed="true"] .dot{background:var(--accent);border-color:var(--accent)}
+  .transcript{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:18px}
+  .transcript .line{margin:0 0 8px}
+  .transcript .who{font-weight:700;color:var(--accent);font-size:.85rem;letter-spacing:.04em}
+  .transcript .f{font-family:var(--serif);font-size:1.1rem}
+  .transcript .en{color:var(--ink-2);border-top:1px dashed var(--line);padding-top:12px;margin-top:14px}
+  .blind-note{color:var(--ink-2);font-style:italic;font-family:var(--serif)}
+  textarea{
+    width:100%;min-height:130px;background:var(--paper);border:1px solid var(--line);
+    border-radius:12px;padding:15px 17px;font-family:var(--serif);font-size:1.15rem;line-height:1.55;resize:vertical;
+  }
+  .presets{margin-top:26px}
+  .presets h4{font-family:var(--serif);margin:20px 0 10px;font-size:1.12rem}
+  .preset-grid{display:grid;gap:8px}
+  .preset-grid button{
+    text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+  }
+  .preset-grid button:hover{border-color:var(--accent)}
+  .preset-grid .f{font-family:var(--serif);display:block}
+  .preset-grid .e{color:var(--ink-2);font-size:.9rem;display:block}
+  .voice-note{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+
+  /* ---------- notebook ---------- */
+  .nb-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+  .nb-nav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:2.5rem}
+  .nb-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .nb-pane{display:none}
+  .nb-pane.active{display:block}
+  table.ref{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  table.ref th,table.ref td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ref th{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);background:var(--paper-2)}
+  table.ref tr:last-child td{border-bottom:none}
+  table.ref .f{font-family:var(--serif);font-weight:700}
+  .mistake{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .mistake .wrong-line{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+  .mistake .right-line{font-family:var(--serif);font-weight:700}
+  .mistake p{margin:6px 0 0;color:var(--ink-2);font-size:.95rem}
+  .verb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+  .verb-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .verb-card h4{font-family:var(--serif);margin:0 0 2px;font-size:1.2rem}
+  .verb-card .gloss{color:var(--ink-2);font-size:.88rem;margin:0 0 10px}
+  .verb-card ul{list-style:none;margin:0;padding:0;font-size:.97rem}
+  .verb-card li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted var(--line)}
+  .verb-card li:last-child{border-bottom:none}
+  .verb-card li span:first-child{color:var(--ink-2)}
+  .verb-card li span:last-child{font-family:var(--serif);font-weight:700}
+  .tense-notes{margin-top:26px;display:grid;gap:10px}
+  .tense-notes .mistake p{color:var(--ink)}
+  .tense-notes .formula{font-family:var(--serif);font-weight:700}
+
+  /* flashcards */
+  .flash-zone{max-width:620px;margin:0 auto;text-align:center}
+  .flash{
+    width:100%;min-height:250px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:34px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  }
+  .flash .side{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .flash .big{font-family:var(--serif);font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.25}
+  .flash .small{color:var(--ink-2);max-width:46ch}
+  .flash .hint{font-size:.85rem;color:var(--ink-2)}
+  .flash-meta{margin:16px 0 4px;color:var(--ink-2);font-size:.92rem}
+
+  /* routine */
+  .routine{display:grid;gap:10px;max-width:680px}
+  .routine button{
+    display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-height:3.4rem;box-shadow:var(--shadow);
+  }
+  .routine .box{
+    width:26px;height:26px;border-radius:7px;border:2px solid var(--ink-2);flex:none;
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent;
+  }
+  .routine button[aria-pressed="true"] .box{background:var(--good);border-color:var(--good);color:#fff}
+  @media (prefers-color-scheme:dark){.routine button[aria-pressed="true"] .box{color:#10160f}}
+  .routine .r-txt{flex:1}
+  .routine .r-txt b{display:block}
+  .routine .r-txt span{color:var(--ink-2);font-size:.9rem;display:block}
+  .routine button[aria-pressed="true"] .r-txt b{text-decoration:line-through;text-decoration-color:var(--good)}
+  .week{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+  .week .day{
+    width:52px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 0 6px;
+  }
+  .week .day b{display:block;font-family:var(--serif)}
+  .week .day span{font-size:.72rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+  .week .day.full{border-color:var(--good);background:var(--good-soft)}
+  .week .day.part{border-color:var(--gold)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--ink-2);font-size:.92rem}
+  footer p{max-width:70ch}
+  .reset-zone{margin-top:18px}
+
+  @media (max-width:720px){
+    .exam-strip{grid-template-columns:1fr 1fr}
+    .lesson{padding:22px 18px}
+    .panel{padding:20px 16px}
+    .stage{padding-left:64px}
+    .stage .node{width:48px;height:48px;font-size:.88rem}
+    .road::before{left:23px}
+    nav.tabs{margin-left:0}
+    .hero{padding-top:34px}
+    table.ref th:nth-child(3),table.ref td:nth-child(3){display:none}
+    .examples li{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="wordmark">Français <em>→</em> Canada</div>
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button role="tab" data-view="roadmap" aria-selected="true">Roadmap</button>
+      <button role="tab" data-view="listening" aria-selected="false">Listening Lab</button>
+      <button role="tab" data-view="speak" aria-selected="false">Pronunciation</button>
+      <button role="tab" data-view="notebook" aria-selected="false">Notebook</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero" id="hero">
+    <p class="kicker">TCF Canada · English speakers · Target NCLC 7</p>
+    <h1>French, from your first sound to <i>NCLC&nbsp;7</i>.</h1>
+    <p class="lede">A staged path through the French the TCF Canada actually tests: seven milestones from orientation to exam training, each with a real lesson, vocabulary, and a quiz. Between lessons, train your ear in the Listening Lab, shadow phrases with the pronunciation tool, and keep your errors honest in the notebook.</p>
+    <div class="stats" aria-label="Your progress">
+      <div class="stat"><b id="stat-lessons">0 / 7</b><span>stages completed</span></div>
+      <div class="stat"><b id="stat-quiz">—</b><span>best quiz average</span></div>
+      <div class="stat"><b id="stat-cards">0</b><span>flashcards known</span></div>
+      <div class="stat"><b id="stat-days">0</b><span>days practised</span></div>
+    </div>
+    <div class="exam-strip" aria-label="TCF Canada format and NCLC 7 targets">
+      <div><b>Listening</b><span>39 questions · 35 min, each recording played once</span><span class="target">NCLC 7: 458+</span></div>
+      <div><b>Reading</b><span>39 questions · 60 min, texts get harder as you go</span><span class="target">NCLC 7: 453+</span></div>
+      <div><b>Writing</b><span>3 tasks · 60 min, from a short message to an argued opinion</span><span class="target">NCLC 7: 10 / 20</span></div>
+      <div><b>Speaking</b><span>3 tasks · 12 min face to face with an examiner</span><span class="target">NCLC 7: 10 / 20</span></div>
+    </div>
+  </div>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="view active" id="view-roadmap" aria-label="Roadmap">
+    <h2 class="section-title">The roadmap</h2>
+    <p class="section-sub">Work top to bottom. Each stage is one solid lesson: the grammar that matters at that level, example sentences you can listen to, the vocabulary worth memorising, and a short quiz. Mark a stage complete when the quiz feels easy, not before.</p>
+    <ol class="road" id="road"></ol>
+    <article class="lesson" id="lesson" hidden></article>
+  </section>
+
+  <!-- ============ LISTENING ============ -->
+  <section class="view" id="view-listening" aria-label="Listening Lab">
+    <h2 class="section-title">Listening Lab</h2>
+    <p class="section-sub">Pick a drill, press play, and resist reading. In blind mode the transcript stays hidden until you ask for it, the way the real exam works: one hearing, then you answer. Slow the voice down while you are learning; push it back to full speed before test day.</p>
+    <div class="drill-list" id="drill-list"></div>
+    <div class="panel" id="drill-panel"></div>
+  </section>
+
+  <!-- ============ SPEAK ============ -->
+  <section class="view" id="view-speak" aria-label="Pronunciation tool">
+    <h2 class="section-title">Pronunciation tool</h2>
+    <p class="section-sub">Type or paste any French and hear it read aloud. The best way to use it: listen once, pause, then repeat out loud trying to match the rhythm, not just the sounds. The preset phrases below are the sentence frames that carry you through the three speaking tasks.</p>
+    <div class="panel">
+      <label for="tts-text" style="font-weight:700;display:block;margin-bottom:8px">French text</label>
+      <textarea id="tts-text" lang="fr">Bonjour, je m’appelle Alex. J’apprends le français parce que je veux vivre et travailler au Canada.</textarea>
+      <div class="controls">
+        <div class="field">
+          <label for="voice-select">Voice</label>
+          <select id="voice-select"><option value="">Loading voices…</option></select>
+        </div>
+        <div class="field">
+          <label for="tts-rate">Speed · <span id="tts-rate-val">1.00×</span></label>
+          <input type="range" id="tts-rate" min="0.5" max="1.5" step="0.05" value="1" />
+        </div>
+        <button class="btn accent" id="tts-speak">▶&nbsp; Speak</button>
+        <button class="btn ghost" id="tts-stop">■&nbsp; Stop</button>
+      </div>
+      <p class="voice-note" id="voice-note"></p>
+      <div class="presets" id="presets"></div>
+    </div>
+  </section>
+
+  <!-- ============ NOTEBOOK ============ -->
+  <section class="view" id="view-notebook" aria-label="Practice notebook">
+    <h2 class="section-title">Practice notebook</h2>
+    <p class="section-sub">The reference pages you will keep coming back to: words that betray English speakers, the mistakes everyone makes, verb tables, flashcards that resurface until you know them, and a daily routine small enough to actually keep.</p>
+    <div class="nb-nav" role="tablist" aria-label="Notebook sections">
+      <button role="tab" data-pane="false-friends" aria-selected="true">False friends</button>
+      <button role="tab" data-pane="mistakes" aria-selected="false">Common mistakes</button>
+      <button role="tab" data-pane="verbs" aria-selected="false">Verb reference</button>
+      <button role="tab" data-pane="cards" aria-selected="false">Flashcards</button>
+      <button role="tab" data-pane="routine" aria-selected="false">Daily routine</button>
+    </div>
+
+    <div class="nb-pane active" id="pane-false-friends"></div>
+    <div class="nb-pane" id="pane-mistakes"></div>
+    <div class="nb-pane" id="pane-verbs"></div>
+
+    <div class="nb-pane" id="pane-cards">
+      <div class="flash-zone">
+        <button class="flash" id="flash" aria-label="Flashcard, tap to flip"></button>
+        <p class="flash-meta" id="flash-meta"></p>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn ghost" id="card-again">Still learning</button>
+          <button class="btn" id="card-know">I know this</button>
+          <button class="btn ghost" id="card-shuffle">Shuffle deck</button>
+        </div>
+        <p class="voice-note">Cards you mark “still learning” come back sooner in the deck. Cards you know move to the back and resurface in later sessions.</p>
+      </div>
+    </div>
+
+    <div class="nb-pane" id="pane-routine">
+      <p class="section-sub" style="margin-bottom:18px">Forty-five honest minutes beat three guilty hours once a week. Tick each block as you finish it today; the week view below fills in as you go.</p>
+      <div class="routine" id="routine"></div>
+      <div class="week" id="week" aria-label="Last seven days"></div>
+      <p class="voice-note" id="routine-note"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>How to use this site:</b> one stage at a time on the roadmap, one listening drill a day, five minutes of shadowing in the pronunciation tool, and the notebook whenever you catch yourself making the same mistake twice. Progress is saved in this browser on this device.</p>
+    <p>Exam format and NCLC 7 score targets reflect the published TCF Canada structure (France Éducation international / IRCC). Always confirm details with your test centre before booking. All lessons, drills, and examples on this page are original study material, not official exam questions.</p>
+    <div class="reset-zone">
+      <button class="btn ghost" id="reset-progress">Reset all progress</button>
+    </div>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ============================== DATA ============================== */
+var STAGES = [
+{
+  id:"orientation", node:"0", level:"Start here", title:"Orientation: know the exam you are training for",
+  weeks:"2–3 days", goal:"Understand the four papers, the NCLC 7 target, and how to study so every hour counts twice.",
+  topics:["Exam format","NCLC 7 scores","Study system","Speaking Task 1"],
+  intro:[
+    "The TCF Canada is not a general French course with a test at the end. It is four specific performances: 39 listening questions in 35 minutes (each recording played once), 39 reading questions in 60 minutes, three writing tasks in 60 minutes, and a 12-minute speaking interview in three tasks. Questions in listening and reading climb from A1 to C2, so nobody is expected to answer everything. Your job is to bank the questions at and below your level and stay calm on the rest.",
+    "The target most candidates aim for is NCLC 7 in all four skills, roughly a solid B2: at least 458 in listening, 453 in reading, and 10 out of 20 in both writing and speaking. Notice that 10/20 is the middle of the scale. You do not need elegant French. You need clear, organised, mostly accurate French, produced under time pressure, in all four skills at once. That is very trainable."
+  ],
+  points:[
+    ["Train the four skills separately, every week","A common trap is studying grammar for months and discovering in week twelve that you cannot follow spoken French at natural speed. From day one, split your time four ways: listening, reading, writing, speaking. Grammar and vocabulary feed all four, but they are not a fifth skill you can hide in."],
+    ["A daily system you can keep","Forty-five minutes a day, six days a week, beats a heroic Sunday. A workable split: 15 minutes listening, 10 minutes flashcards, 10 minutes speaking out loud, 10 minutes writing or reading. The notebook on this site has a tracker built around exactly that."],
+    ["Speaking Task 1 starts now","The interview opens with two minutes about yourself, no preparation. That is free marks if you have rehearsed your own story: where you are from, your work, your family, your plans in Canada. Write eight to ten sentences about yourself this week and say them out loud until they feel boring. Boring is good. Boring means automatic."],
+    ["Keep an error log from day one","Every time you get a quiz question wrong or catch a mistake in your writing, write the correct version down with one line about why. Review the log weekly. Candidates who reach B2 are rarely the ones who made no mistakes; they are the ones who stopped making the same mistake twice."]
+  ],
+  examples:[
+    ["Je m’appelle Sara, j’ai vingt-huit ans et je viens du Nigeria.","My name is Sara, I am twenty-eight, and I come from Nigeria."],
+    ["Je travaille comme comptable depuis trois ans.","I have worked as an accountant for three years."],
+    ["J’apprends le français parce que je veux m’installer au Canada.","I am learning French because I want to settle in Canada."],
+    ["Pendant mon temps libre, j’aime lire et faire du sport.","In my free time, I like reading and doing sport."],
+    ["Mon objectif est d’atteindre le niveau B2 cette année.","My goal is to reach B2 level this year."]
+  ],
+  vocab:[
+    ["la compréhension orale","listening comprehension"],["la compréhension écrite","reading comprehension"],
+    ["l’expression écrite","writing"],["l’expression orale","speaking"],
+    ["un objectif","a goal"],["s’installer","to settle (somewhere)"],
+    ["depuis","since / for (with present tense)"],["pendant","during"],
+    ["d’abord / ensuite / enfin","first / then / finally"],["parce que","because"]
+  ],
+  quiz:[
+    {q:"How many listening questions are there, and how often is each recording played?",
+     opts:["39 questions, played twice","39 questions, played once","30 questions, played once","40 questions, played twice"],a:1,
+     why:"Listening is 39 multiple-choice questions in 35 minutes, and each recording is played only once. That is why blind listening practice matters from the start."},
+    {q:"What score do you need in speaking for NCLC 7?",
+     opts:["16 out of 20","14 out of 20","10 out of 20","7 out of 20"],a:2,
+     why:"NCLC 7 in speaking and writing is 10–11 out of 20. Clear and organised beats fancy and fragile."},
+    {q:"Which sentence correctly says “I have worked here for three years”?",
+     opts:["Je travaille ici depuis trois ans.","J’ai travaillé ici depuis trois ans.","Je suis travaillé ici trois ans.","Je travaille ici pendant trois ans."],a:0,
+     why:"With depuis, French uses the present tense for something that started in the past and is still true. English uses “have worked”; French does not."},
+    {q:"What is the smartest use of the first two minutes of the speaking test?",
+     opts:["Ask the examiner questions","Give a rehearsed, natural introduction about yourself","Stay silent and think","Describe your childhood in detail"],a:1,
+     why:"Task 1 is a guided interview about you, with no preparation time. A practised personal introduction is the easiest marks in the whole exam."}
+  ]
+},
+{
+  id:"basics", node:"♪", level:"Foundations", title:"Basics & Phonetics: hear French before you read it",
+  weeks:"Weeks 1–3", goal:"Master the sounds English does not have, silent letters, and the small words that hold sentences together.",
+  topics:["Nasal vowels","u vs ou","Silent endings","Liaison","Greetings & numbers"],
+  intro:[
+    "French spelling is a poor guide to French sound, and English speakers who learn by reading first end up pronouncing every letter. Do the opposite: learn the sound system first, then let spelling become a map you already know how to read. Three things cause most early damage: nasal vowels, the letter u, and silent final letters.",
+    "Nasal vowels are vowels pronounced partly through the nose, written with a following n or m that you do not pronounce as a consonant: an/en (dans, enfant), on (bon, maison), in/ain/ein (vin, pain, plein), and un (un, lundi). The letter u in tu, rue, sur is made with your tongue saying “ee” and your lips rounded as if for “oo”. It is a different sound from ou in vous, nous, rouge. Confusing tu and tout, or rue and roue, changes the word entirely."
+  ],
+  points:[
+    ["Silent endings are the rule, not the exception","Final consonants are usually silent: vous (voo), les enfants (lay-zahn-FAHN), beaucoup (boh-KOO), Paris (pah-REE). The letters c, r, f, l at the end are often pronounced, as in sac, mer, chef, sel. When in doubt, listen first, then read."],
+    ["Liaison: the sleeping consonant wakes up","When a word ending in a silent consonant meets a word starting with a vowel, the consonant links across: les‿enfants, nous‿avons, vous‿êtes, deux‿heures. This is why spoken French sounds like one long ribbon. In the listening test, hearing the liaison tells you where words begin and end."],
+    ["Elision: small words lose their vowel","Je, le, la, de, que and others drop their vowel before a vowel sound: j’aime, l’école, d’accord, qu’il. You will see this everywhere in writing, and it is why “je ai” never appears."],
+    ["Tu or vous?","Use vous with strangers, officials, older people, and anyone in a service or exam setting, including your TCF examiner. Tu is for friends, family, children, and peers who use it with you first. When unsure, vous is never rude."],
+    ["Stress falls at the end","French does not stress syllables the way English does. Each phrase rises gently and lands on its last syllable: je voudrais un ca-FÉ. Speaking with English stress is the single biggest reason learners sound foreign, so shadow whole phrases, not single words."]
+  ],
+  examples:[
+    ["Bonjour, comment allez-vous ?","Hello, how are you? (formal)"],
+    ["Je vais très bien, merci. Et vous ?","I am very well, thank you. And you?"],
+    ["Excusez-moi, où sont les toilettes ?","Excuse me, where are the toilets?"],
+    ["Nous avons deux enfants.","We have two children. (listen for the liaison: nous‿avons, deux‿enfants)"],
+    ["Je voudrais un café, s’il vous plaît.","I would like a coffee, please."],
+    ["À quelle heure commence le cours ?","At what time does the class start?"]
+  ],
+  vocab:[
+    ["bonjour / bonsoir","hello / good evening"],["merci beaucoup","thank you very much"],
+    ["s’il vous plaît","please (formal)"],["excusez-moi","excuse me"],
+    ["aujourd’hui","today"],["demain","tomorrow"],["hier","yesterday"],
+    ["un, deux, trois, quatre, cinq","one, two, three, four, five"],
+    ["lundi, mardi, mercredi","Monday, Tuesday, Wednesday"],["la semaine prochaine","next week"]
+  ],
+  quiz:[
+    {q:"In “les enfants”, what happens to the s in les?",
+     opts:["It stays silent","It links to the next word and sounds like z","It sounds like s","The word is not pronounced"],a:1,
+     why:"That is a liaison: les‿enfants sounds like “lay-zahn-FAHN”. The sleeping consonant wakes up before a vowel."},
+    {q:"Which pair shows the u / ou contrast?",
+     opts:["tu (you) vs tout (everything)","merci vs merci","bonjour vs bonsoir","oui vs non"],a:0,
+     why:"Tu has the tight French u; tout has the ou sound like English “too”. They are different words and examiners hear the difference."},
+    {q:"How is “beaucoup” pronounced?",
+     opts:["boh-KOOP","boh-KOO","bee-OW-koo","boh-KOWP"],a:1,
+     why:"The final p is silent. Most final consonants in French are written but not spoken."},
+    {q:"You meet your TCF examiner. Which greeting is correct?",
+     opts:["Salut, ça va ?","Bonjour, comment allez-vous ?","Hé, tu vas bien ?","Coucou !"],a:1,
+     why:"The examiner gets vous and a polite greeting. Register is part of what the speaking test measures."},
+    {q:"Why does “j’aime” have an apostrophe?",
+     opts:["Decoration","Je drops its vowel before a vowel sound (elision)","It is a past tense","It shows possession"],a:1,
+     why:"Elision: je + aime becomes j’aime. The same happens with l’école, d’accord, qu’il."}
+  ]
+},
+{
+  id:"a1", node:"A1", level:"Beginner", title:"A1: talk about yourself, your day, and your needs",
+  weeks:"Weeks 3–8", goal:"Build present-tense sentences about identity, family, home, food, time, and plans.",
+  topics:["être & avoir","-er verbs","Articles & gender","Negation","Futur proche"],
+  intro:[
+    "A1 is where French becomes usable. Two verbs do most of the work: être (to be) for identity, origin, profession, and description, and avoir (to have) for possession and, surprisingly, for age and feelings. English says “I am 28”, “I am hungry”, “I am afraid”. French says j’ai vingt-huit ans, j’ai faim, j’ai peur: I have 28 years, I have hunger, I have fear. Learn those as fixed phrases now and you will never translate them wrong again.",
+    "Most regular verbs end in -er and follow one pattern: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. The endings -e, -es, -e and -ent all sound the same, which is kind to your ear and unkind to your spelling. Every noun is masculine or feminine, so learn nouns with their article attached: not “maison” but “la maison”, not “travail” but “le travail”. The article is part of the word."
+  ],
+  points:[
+    ["Articles: le, la, les, un, une, des","Le (masculine), la (feminine), les (plural) mean “the”. Un, une, des mean “a / some”. After negation, un/une/des usually become de: je n’ai pas de voiture. And after quantities, always de: beaucoup de travail, un kilo de pommes."],
+    ["Negation wraps around the verb","Ne… pas goes around the conjugated verb: je ne parle pas français, elle n’habite pas ici. In casual speech the ne often disappears (je parle pas), but in the exam, especially writing, keep both parts."],
+    ["Questions, three ways","Rising intonation: vous habitez ici ? Est-ce que: est-ce que vous habitez ici ? Inversion: habitez-vous ici ? All three are correct; est-ce que is the safest all-purpose form, and question words go in front: où est-ce que vous habitez ?"],
+    ["The near future with aller","Aller + infinitive talks about plans: je vais partir demain, nous allons visiter Montréal. This one structure covers most of what English does with “going to” and much of “will”, and it is fully acceptable at A1 and A2."],
+    ["Time and routine words","À sept heures (at seven), le matin (in the morning), tous les jours (every day), d’habitude (usually). Adverbs of frequency go after the verb: je me lève tôt, je travaille souvent le samedi."]
+  ],
+  examples:[
+    ["Je suis infirmière et j’habite à Toronto.","I am a nurse and I live in Toronto. (no article before a profession after être)"],
+    ["Mon frère a trente ans et il a deux enfants.","My brother is thirty and he has two children."],
+    ["Nous ne travaillons pas le dimanche.","We do not work on Sundays."],
+    ["Est-ce que tu connais un bon restaurant près d’ici ?","Do you know a good restaurant near here?"],
+    ["Ce soir, je vais cuisiner pour ma famille.","Tonight, I am going to cook for my family."],
+    ["Il fait froid aujourd’hui, je vais prendre mon manteau.","It is cold today, I am going to take my coat."]
+  ],
+  vocab:[
+    ["la famille","the family"],["le travail","work / the job"],["la maison","the house"],
+    ["le matin / le soir","morning / evening"],["toujours / souvent / parfois","always / often / sometimes"],
+    ["avoir faim / soif","to be hungry / thirsty"],["avoir besoin de","to need"],
+    ["près de / loin de","near / far from"],["chez moi","at my place"],["en retard / à l’heure","late / on time"]
+  ],
+  quiz:[
+    {q:"“I am 25 years old” in French is…",
+     opts:["Je suis vingt-cinq ans.","J’ai vingt-cinq ans.","Je suis de vingt-cinq ans.","J’ai de vingt-cinq ans."],a:1,
+     why:"Age uses avoir: j’ai vingt-cinq ans, literally “I have 25 years”."},
+    {q:"Which is correct for “She is a teacher”?",
+     opts:["Elle est une professeure.","Elle est professeure.","Elle a professeure.","Elle est la professeure toujours."],a:1,
+     why:"After être, professions take no article: elle est professeure, il est médecin."},
+    {q:"“I don’t have a car” is…",
+     opts:["Je n’ai pas une voiture.","Je n’ai pas de voiture.","Je pas ai voiture.","Je ne voiture pas."],a:1,
+     why:"After negation, un/une/des become de: je n’ai pas de voiture."},
+    {q:"“We are going to travel in July” is…",
+     opts:["Nous voyageons aller en juillet.","Nous allons voyager en juillet.","Nous sommes voyager en juillet.","Nous avons voyager en juillet."],a:1,
+     why:"Futur proche: aller in the present + infinitive. Nous allons voyager."},
+    {q:"Pick the correct negation: “He does not speak French.”",
+     opts:["Il ne parle pas français.","Il parle ne pas français.","Il ne pas parle français.","Il n’est pas parle français."],a:0,
+     why:"Ne… pas wraps around the conjugated verb: il ne parle pas."}
+  ]
+},
+{
+  id:"a2", node:"A2", level:"Elementary", title:"A2: tell what happened and handle daily life",
+  weeks:"Weeks 8–16", goal:"Use the past tense, describe routines, compare things, and manage shops, health, and travel.",
+  topics:["Passé composé","Reflexive verbs","Comparatives","Object pronouns","Prepositions"],
+  intro:[
+    "A2 is the level where you stop living only in the present. The passé composé reports completed past events: j’ai visité, nous avons mangé, elle est arrivée. Most verbs build it with avoir + past participle. A small family of movement and change verbs (aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, retourner, tomber, and their compounds) uses être, and the participle then agrees with the subject: elle est arrivée, ils sont partis. Reflexive verbs always use être: je me suis levé(e).",
+    "Alongside it, the imparfait starts to appear for background and habits: quand j’étais enfant, il faisait beau. You do not need perfect control yet. You need the instinct: passé composé for what happened, imparfait for what was going on or used to happen. That instinct becomes the backbone of B1 storytelling."
+  ],
+  points:[
+    ["Reflexive verbs for daily routine","Se lever, se laver, s’habiller, se coucher: je me lève à six heures, elle se couche tard. In the past: je me suis levé. Speaking Task 1 loves this material, because examiners ask about your typical day."],
+    ["Comparatives: plus… que","Plus grand que (bigger than), moins cher que (cheaper than), aussi rapide que (as fast as). Two irregulars to memorise: bon → meilleur (better), bien → mieux (better, adverb). Never say “plus bon” or “plus bien”."],
+    ["Object pronouns: le, la, les, lui, leur, y, en","Je connais Marie → je la connais. Je parle à Paul → je lui parle. Je vais à Paris → j’y vais. Je veux du pain → j’en veux. These small words sit before the verb and appear constantly in listening questions, where they test whether you tracked who “la” or “lui” refers to."],
+    ["Prepositions of place and transport","À + city (à Montréal), en + feminine country or region (en France, en Ontario is the exception people argue about; à is also heard), au + masculine country (au Canada, au Nigeria), aux + plural (aux États-Unis). Transport: en voiture, en bus, en train, but à pied, à vélo."],
+    ["Polite requests with je voudrais","Je voudrais (I would like) and pourriez-vous… ? (could you…?) turn A1 sentences into adult French. In shops, clinics, and the speaking test’s role-play task, politeness is scored behaviour, not decoration."]
+  ],
+  examples:[
+    ["Hier, nous avons visité un appartement près du centre-ville.","Yesterday, we visited an apartment near downtown."],
+    ["Elle est arrivée en retard parce que le bus était plein.","She arrived late because the bus was full."],
+    ["Je me lève à six heures et je me couche vers onze heures.","I get up at six and go to bed around eleven."],
+    ["Ce quartier est plus calme que le centre, mais les loyers sont plus élevés.","This neighbourhood is quieter than downtown, but rents are higher."],
+    ["Je voudrais prendre rendez-vous avec le médecin, s’il vous plaît.","I would like to make an appointment with the doctor, please."],
+    ["Tu connais ce restaurant ? Oui, je le connais bien.","Do you know this restaurant? Yes, I know it well."]
+  ],
+  vocab:[
+    ["hier / la semaine dernière","yesterday / last week"],["d’abord / puis / après","first / then / after"],
+    ["le loyer","the rent"],["le quartier","the neighbourhood"],["un rendez-vous","an appointment"],
+    ["avoir mal à la tête","to have a headache"],["la pharmacie","the pharmacy"],
+    ["moins cher","cheaper"],["meilleur / mieux","better (adjective / adverb)"],["en bus / à pied","by bus / on foot"]
+  ],
+  quiz:[
+    {q:"“She arrived late” is…",
+     opts:["Elle a arrivé en retard.","Elle est arrivée en retard.","Elle est arrivé en retard.","Elle a arrivée en retard."],a:1,
+     why:"Arriver is an être verb, and the participle agrees with elle: elle est arrivée."},
+    {q:"“I got up at six” is…",
+     opts:["Je me suis levé à six heures.","J’ai me levé à six heures.","Je suis me levé à six heures.","Je me levais à six heures hier matin une fois."],a:0,
+     why:"Reflexive verbs use être in the passé composé: je me suis levé(e)."},
+    {q:"“This coat is better than that one” is…",
+     opts:["Ce manteau est plus bon que celui-là.","Ce manteau est meilleur que celui-là.","Ce manteau est mieux que celui-là.","Ce manteau est plus bien que celui-là."],a:1,
+     why:"Bon becomes meilleur. Mieux is the adverb form, used with verbs: il chante mieux."},
+    {q:"Replace the underlined idea: “Je parle à mon directeur” → “Je ___ parle.”",
+     opts:["le","la","lui","y"],a:2,
+     why:"Parler à quelqu’un takes the indirect pronoun lui (singular) or leur (plural): je lui parle."},
+    {q:"“I live in Canada and I travel by train” is…",
+     opts:["J’habite en Canada et je voyage à train.","J’habite au Canada et je voyage en train.","J’habite à Canada et je voyage sur train.","J’habite dans Canada et je voyage par le pied."],a:1,
+     why:"Au Canada (masculine country), en train (en + most transport), but à pied."}
+  ]
+}
+];
+</script>
+
+<script>
+"use strict";
+STAGES.push(
+{
+  id:"b1", node:"B1", level:"Intermediate", title:"B1: tell stories, give opinions, make plans",
+  weeks:"Months 4–7", goal:"Narrate in the past, talk about the future and hypotheticals, and connect ideas like an adult.",
+  topics:["Imparfait vs passé composé","Futur simple","Conditionnel","Relative pronouns","Connectors"],
+  intro:[
+    "B1 is the threshold where French stops being survival and starts being expression. The central skill is past narration: the imparfait paints the scene and the habits (il pleuvait, les gens rentraient chez eux), and the passé composé drops the events into it (soudain, le téléphone a sonné). Writing Task 1 and half of speaking live here. If you can tell a two-minute story about something that went wrong on a trip, you are functioning at B1.",
+    "You also gain the future and the conditional. The futur simple (je partirai, nous verrons) handles plans, promises, and predictions. The conditionnel (je voudrais, ce serait, on pourrait) handles politeness, wishes, and the famous si clauses: si j’avais le temps, je voyagerais plus. Note the pattern: si + imparfait, then conditionnel. Never si + conditionnel. That single rule removes a whole family of errors."
+  ],
+  points:[
+    ["Relative pronouns: qui, que, dont, où","Qui is the subject (la femme qui parle), que is the object (le livre que je lis), dont replaces de + noun (le projet dont je parle), où is place or time (la ville où j’habite, le jour où je suis arrivé). These let you build the longer sentences B1 examiners reward."],
+    ["Connectors are your scaffolding","Donc (so), alors (so/then), mais (but), pourtant (yet), en revanche (on the other hand), par exemple, en fait (actually), d’ailleurs (besides), finalement. A B1 answer with clear connectors sounds organised even when the grammar wobbles."],
+    ["Opinion without overclaiming","Je pense que, je trouve que, à mon avis, selon moi, il me semble que. Follow with parce que and an example. In speaking Task 3 and writing Task 3, an opinion plus two reasons plus an example is a complete answer."],
+    ["Depuis, pendant, il y a","Depuis + present for ongoing (j’habite ici depuis deux ans). Pendant + completed duration (j’ai travaillé là pendant deux ans). Il y a + time ago (je suis arrivé il y a trois mois). English speakers mix these three constantly; sorting them out is high-value."],
+    ["Work and housing vocabulary","Un emploi, un poste, un entretien d’embauche (job interview), un contrat, un salaire; un logement, louer, un propriétaire, les charges (utilities/fees), déménager (to move house). Canadian life runs on these words, and the exam knows it."]
+  ],
+  examples:[
+    ["Quand j’étais enfant, nous habitions près de la mer et nous allions souvent à la plage.","When I was a child, we lived near the sea and often went to the beach."],
+    ["Il pleuvait quand je suis sorti, alors j’ai pris un taxi.","It was raining when I went out, so I took a taxi."],
+    ["Si j’avais plus de temps, je prendrais des cours de natation.","If I had more time, I would take swimming lessons."],
+    ["C’est le quartier où j’ai grandi, et dont je garde de bons souvenirs.","It is the neighbourhood where I grew up, and of which I have good memories."],
+    ["À mon avis, travailler à distance a des avantages, mais on se sent parfois isolé.","In my opinion, working remotely has advantages, but you sometimes feel isolated."],
+    ["L’année prochaine, nous déménagerons dans une maison plus grande.","Next year, we will move into a bigger house."]
+  ],
+  vocab:[
+    ["pourtant","yet / however"],["en revanche","on the other hand"],["d’ailleurs","besides / by the way"],
+    ["un entretien d’embauche","a job interview"],["déménager","to move house"],["les charges","service charges / utilities"],
+    ["se sentir isolé","to feel isolated"],["garder un souvenir","to keep a memory"],
+    ["avoir l’intention de","to intend to"],["au lieu de","instead of"]
+  ],
+  quiz:[
+    {q:"“It was raining when I left” is…",
+     opts:["Il a plu quand je partais.","Il pleuvait quand je suis parti.","Il pleut quand je suis parti hier.","Il pleuvait quand je pars."],a:1,
+     why:"Background weather takes the imparfait (il pleuvait); the event takes the passé composé (je suis parti)."},
+    {q:"Complete: “Si je ___ riche, je voyagerais partout.”",
+     opts:["serais","suis","étais","serai"],a:2,
+     why:"Si + imparfait, then conditionnel: si j’étais riche, je voyagerais. Never put the conditional after si."},
+    {q:"“The project that I often talk about” — “le projet ___ je parle souvent”",
+     opts:["que","qui","dont","où"],a:2,
+     why:"Parler de quelque chose, so the relative pronoun is dont: le projet dont je parle. Watch the verb’s preposition: de becomes dont."},
+    {q:"“I have lived here for two years (and still do)” is…",
+     opts:["J’habite ici pendant deux ans.","J’ai habité ici il y a deux ans.","J’habite ici depuis deux ans.","Je suis habité ici depuis deux ans."],a:2,
+     why:"Depuis + present tense for something still true. Pendant is for a finished block of time."},
+    {q:"Which connector means “on the other hand”?",
+     opts:["donc","en revanche","d’abord","en fait"],a:1,
+     why:"En revanche sets up a contrast. Donc = therefore, d’abord = first, en fait = actually."}
+  ]
+},
+{
+  id:"b2", node:"B2", level:"Target level", title:"B2: argue a point of view at NCLC 7",
+  weeks:"Months 7–12", goal:"Structure an argument, handle abstract topics, and use the subjunctive and concession with control.",
+  topics:["Argument structure","Subjunctive","Concession","Passive & reported speech","Formal register"],
+  intro:[
+    "B2 is the NCLC 7 line, and it is less about knowing more words than about organising what you know. At B2 you can follow the main thread of a radio interview, read an article and separate fact from opinion, write a structured text with an introduction and a conclusion, and defend a viewpoint for several minutes while conceding the other side has a point. The exam’s final tasks, writing Task 3 and speaking Task 3, are built exactly on that: two viewpoints, your position, your reasons.",
+    "Two grammar tools unlock most of B2. The subjunctive appears after expressions of necessity, emotion, doubt, and purpose: il faut que vous soyez à l’heure, je suis content que tu viennes, bien qu’il soit fatigué. And concession structures (bien que, malgré, même si, cependant, en revanche) let you sound balanced instead of absolute, which is what examiners mean by nuance."
+  ],
+  points:[
+    ["The argument skeleton","Introduction (reformulate the question), d’une part… d’autre part… (on one hand… on the other), en effet (indeed, here is evidence), cependant (however), en conclusion. Memorise this frame and every opinion task becomes filling in boxes. Writing Task 3 is 120–180 words: roughly 30 for the intro, 100 for the two sides and your view, 30 for the conclusion."],
+    ["Subjunctive triggers worth memorising","Il faut que, il est important que, je veux que, je suis heureux/triste que, je doute que, pour que, avant que, bien que, à condition que. Common irregular forms: que je sois, que tu aies, qu’il aille, que nous fassions, que vous puissiez, qu’ils sachent. If the subject does not change, use the infinitive instead: je veux partir, not je veux que je parte."],
+    ["Passive and impersonal forms","On a construit ce pont en 1960 becomes ce pont a été construit en 1960. Impersonal il est interdit de, il est conseillé de, on estime que give your writing the formal tone Task 2 and 3 reward."],
+    ["Reported speech","Il a dit qu’il viendrait le lendemain. Tense shifts: present → imparfait, futur → conditionnel, passé composé → plus-que-parfait, demain → le lendemain, hier → la veille. Listening questions test this when a speaker reports what someone else said."],
+    ["Abstract vocabulary clusters","L’environnement (le réchauffement climatique, les énergies renouvelables), le travail (le télétravail, la formation, le chômage), la société (l’immigration, l’intégration, les inégalités), la technologie (les réseaux sociaux, l’intelligence artificielle, la vie privée). Learn ten solid words per theme with an example sentence each, not a hundred loose words."]
+  ],
+  examples:[
+    ["Bien que le télétravail offre plus de flexibilité, il peut affaiblir les liens entre collègues.","Although remote work offers more flexibility, it can weaken bonds between colleagues."],
+    ["Il est essentiel que les nouveaux arrivants aient accès à des cours de langue gratuits.","It is essential that newcomers have access to free language courses."],
+    ["D’une part, les transports en commun réduisent la pollution ; d’autre part, ils sont parfois peu fiables.","On one hand, public transport reduces pollution; on the other hand, it is sometimes unreliable."],
+    ["Malgré la hausse des prix, de nombreuses familles continuent de s’installer dans les grandes villes.","Despite rising prices, many families continue to settle in big cities."],
+    ["Elle m’a expliqué qu’elle avait accepté le poste parce qu’il lui permettrait de progresser.","She explained to me that she had accepted the job because it would allow her to progress."],
+    ["En conclusion, je suis convaincu que les avantages l’emportent sur les inconvénients.","In conclusion, I am convinced that the advantages outweigh the disadvantages."]
+  ],
+  vocab:[
+    ["bien que (+ subjunctive)","although"],["malgré","despite"],["cependant","however"],
+    ["les avantages / les inconvénients","advantages / disadvantages"],["l’emporter sur","to outweigh"],
+    ["un nouvel arrivant","a newcomer"],["la formation","training"],["peu fiable","unreliable"],
+    ["en effet","indeed"],["il est essentiel que","it is essential that"]
+  ],
+  quiz:[
+    {q:"“Although he is tired, he continues” is…",
+     opts:["Bien qu’il est fatigué, il continue.","Bien qu’il soit fatigué, il continue.","Malgré il est fatigué, il continue.","Bien que fatigué il continue soit."],a:1,
+     why:"Bien que always takes the subjunctive: bien qu’il soit. Malgré takes a noun: malgré sa fatigue."},
+    {q:"Complete: “Il faut que nous ___ avant huit heures.” (partir)",
+     opts:["partons","partirons","partions","partis"],a:2,
+     why:"Il faut que triggers the subjunctive: que nous partions."},
+    {q:"“She said she would come tomorrow” reported later becomes…",
+     opts:["Elle a dit qu’elle viendra demain.","Elle a dit qu’elle viendrait le lendemain.","Elle a dit qu’elle vient hier.","Elle a dit que elle serait venue demain."],a:1,
+     why:"Futur becomes conditionnel (viendrait) and demain becomes le lendemain in reported speech."},
+    {q:"Which phrase means “the advantages outweigh the disadvantages”?",
+     opts:["Les avantages sont sous les inconvénients.","Les avantages l’emportent sur les inconvénients.","Les avantages gagnent les inconvénients.","Les inconvénients l’emportent sur les avantages."],a:1,
+     why:"L’emporter sur is the set phrase examiners love in conclusions."},
+    {q:"In writing Task 3, what is the word count and shape?",
+     opts:["60–120 words, a friendly message","120–180 words, comparing two viewpoints with your position","200–300 words, a story","No limit, free writing"],a:1,
+     why:"Task 3 asks for 120–180 words presenting two points of view and your own position. Task 1 is the 60–120 word message."}
+  ]
+},
+{
+  id:"exam", node:"★", level:"Final stretch", title:"Exam Training: turn French into marks",
+  weeks:"Final 4–8 weeks", goal:"Practise under real timing, learn each paper’s strategy, and walk in knowing exactly what happens.",
+  topics:["Timing plan","Listening strategy","Writing frames","Speaking drills","Mock rhythm"],
+  intro:[
+    "In the final stretch, stop learning new grammar and start converting what you know into scores. The exam rewards candidates who have rehearsed the format: listening recordings play once, reading questions get harder as you go, writing is three tasks sharing one hour, and speaking is three tasks in twelve minutes. Surprises cost marks. Familiarity is worth a level.",
+    "Set a mock rhythm: one full timed practice every week or two, always followed by an error review the next day. Between mocks, drill your weakest paper in short timed bursts. And protect the basics in the final week: sleep, a booked test centre you have actually located, identity documents ready, and no new material in the last 48 hours."
+  ],
+  points:[
+    ["Listening: read ahead, answer once","Use the pause before each recording to read the question and options, and underline names, numbers, and negations. While listening, note key words, not sentences. If you miss one, guess and move on: the next recording does not wait, and one lost question must not cost you three."],
+    ["Reading: bank the easy marks first","The first questions are A1–A2: signs, messages, short notices. Answer those carefully, they are your foundation. For long texts, read the question first, then hunt. You are not reading for pleasure; you are searching for evidence. Budget roughly 90 seconds per question and keep moving."],
+    ["Writing: three tasks, one clock","Task 1 (60–120 words, a message): about 15 minutes. Task 2 (120–150 words, an article or letter reporting an experience or opinion): about 20 minutes. Task 3 (120–180 words, two viewpoints): about 25 minutes. Leave two minutes at the end to check verb endings, agreements, and accents. Word counts matter: too short looks unfinished, too long wastes time and adds errors."],
+    ["Speaking: three performances","Task 1 (2 minutes, about you, no preparation): your rehearsed introduction, expanded with examples. Task 2 (about 5½ minutes, role-play interaction, 2 minutes to prepare): ask questions, negotiate, react. The examiner is your partner, not your judge, so interact. Task 3 (about 4½ minutes, defend a viewpoint): state your position, two reasons with examples, concede one counterpoint, conclude."],
+    ["The error log becomes your revision","In the last month, your notebook of past mistakes is worth more than any new exercise. Re-read it before every mock. If a mistake appears three times, drill that one point for ten minutes a day until it disappears."]
+  ],
+  examples:[
+    ["Tout d’abord, je tiens à préciser que je ne suis pas entièrement d’accord.","First of all, I want to make clear that I do not entirely agree."],
+    ["Pourriez-vous me donner plus de détails sur les horaires ?","Could you give me more details about the schedule?"],
+    ["Si je comprends bien, le prix comprend le petit-déjeuner, c’est exact ?","If I understand correctly, the price includes breakfast, is that right?"],
+    ["Prenons un exemple concret : dans mon pays, …","Let us take a concrete example: in my country, …"],
+    ["Pour conclure, je dirais que cela dépend de la situation de chacun.","To conclude, I would say it depends on each person’s situation."],
+    ["Excusez-moi, pourriez-vous répéter la question, s’il vous plaît ?","Excuse me, could you repeat the question, please? (a legal, polite rescue line)"]
+  ],
+  vocab:[
+    ["tout d’abord","first of all"],["je tiens à préciser que","I want to make clear that"],
+    ["un exemple concret","a concrete example"],["cela dépend de","it depends on"],
+    ["en ce qui me concerne","as far as I am concerned"],["par conséquent","consequently"],
+    ["autrement dit","in other words"],["il s’agit de","it is about / it concerns"],
+    ["en revanche","on the other hand"],["pour conclure","to conclude"]
+  ],
+  quiz:[
+    {q:"During listening, you miss a question completely. What is the best move?",
+     opts:["Replay it mentally until you remember","Guess, mark it, and focus fully on the next recording","Leave the rest blank to save energy","Write down everything you hear next time"],a:1,
+     why:"Recordings play once and keep coming. Protect the next question; a guess still has a one-in-four chance."},
+    {q:"How should the writing hour be split?",
+     opts:["All 60 minutes on Task 3","Roughly 15 / 20 / 25 minutes across Tasks 1, 2, 3","20 minutes each, exactly, no checking","Start with Task 3 and skip Task 1 if short on time"],a:1,
+     why:"Task 3 is longest and hardest, so it gets the most time, but all three tasks count. Keep two minutes to check endings and agreements."},
+    {q:"Speaking Task 2 is best described as…",
+     opts:["A memorised speech","An interaction: you ask, negotiate, and react with the examiner","Reading a text aloud","Answering grammar questions"],a:1,
+     why:"Task 2 is a role-play. Questions, polite requests, and reactions are what is being scored."},
+    {q:"You do not understand the examiner’s question. Best response?",
+     opts:["Stay silent and smile","Answer a different question","“Excusez-moi, pourriez-vous répéter la question, s’il vous plaît ?”","Switch to English"],a:2,
+     why:"Asking politely for repetition is normal French behaviour and costs nothing. Silence costs the whole answer."},
+    {q:"In the final 48 hours before the test, the best plan is…",
+     opts:["Learn the subjunctive from scratch","Sleep well, review your error log lightly, prepare documents","Do three full mocks back to back","Memorise 500 new words"],a:1,
+     why:"Rest and familiarity convert knowledge into marks. New material at the last minute mostly converts into anxiety."}
+  ]
+}
+);
+</script>
+
+<script>
+"use strict";
+/* ============================== LISTENING DRILLS ============================== */
+var DRILLS = [
+{ id:"cafe", level:"A1", title:"At the café", sub:"Ordering, prices, politeness",
+  lines:[["Serveur","Bonjour madame, vous désirez ?"],["Cliente","Bonjour, je voudrais un café au lait et un croissant, s’il vous plaît."],["Serveur","Bien sûr. Ça fera six dollars cinquante."],["Cliente","Voilà. Merci beaucoup, bonne journée !"]],
+  en:"Waiter: Hello madam, what would you like? Customer: Hello, I would like a coffee with milk and a croissant, please. Waiter: Of course. That will be six dollars fifty. Customer: Here you are. Thank you very much, have a nice day!",
+  q:"What does the customer order?", opts:["A black coffee and a sandwich","A coffee with milk and a croissant","Tea and a croissant","Two coffees"], a:1,
+  why:"Un café au lait et un croissant. The total is six dollars fifty."},
+{ id:"train", level:"A1", title:"At the station", sub:"Times, platforms, directions",
+  lines:[["Annonce","Attention, le train pour Québec partira à neuf heures quinze, voie numéro quatre."],["Voyageur","Excusez-moi, le train pour Québec, c’est bien la voie quatre ?"],["Agent","Oui monsieur, mais dépêchez-vous, le départ est dans dix minutes."]],
+  en:"Announcement: Attention, the train for Québec will leave at 9:15, platform number four. Traveller: Excuse me, the train for Québec, is it really platform four? Agent: Yes sir, but hurry, departure is in ten minutes.",
+  q:"When does the train leave, and from where?", opts:["9:15, platform 4","9:50, platform 4","9:15, platform 10","10:15, platform 4"], a:0,
+  why:"Neuf heures quinze, voie numéro quatre. Ten minutes is the time left, not the platform."},
+{ id:"doctor", level:"A2", title:"Booking a doctor", sub:"Appointments, symptoms, days",
+  lines:[["Secrétaire","Cabinet du docteur Roy, bonjour."],["Patient","Bonjour, je voudrais un rendez-vous. J’ai mal à la gorge depuis deux jours."],["Secrétaire","Le docteur peut vous recevoir jeudi à quatorze heures trente. Ça vous convient ?"],["Patient","Jeudi après-midi, c’est parfait. Merci."]],
+  en:"Receptionist: Dr Roy’s office, hello. Patient: Hello, I would like an appointment. I have had a sore throat for two days. Receptionist: The doctor can see you Thursday at 2:30 p.m. Does that suit you? Patient: Thursday afternoon is perfect. Thank you.",
+  q:"What is the patient’s problem, and when is the appointment?", opts:["Headache, Tuesday morning","Sore throat for two days, Thursday 2:30 p.m.","Fever, Thursday 4:30 p.m.","Sore throat, Friday afternoon"], a:1,
+  why:"J’ai mal à la gorge depuis deux jours; jeudi à quatorze heures trente."},
+{ id:"weather", level:"A2", title:"Weekend weather", sub:"Forecast, plans, seasons",
+  lines:[["Présentatrice","Samedi, il fera beau et chaud, avec vingt-six degrés à Montréal. Dimanche, en revanche, la pluie arrivera en fin de journée."],["Présentatrice","Si vous voulez faire un pique-nique, choisissez donc samedi après-midi."]],
+  en:"Presenter: Saturday will be fine and warm, with 26 degrees in Montréal. Sunday, on the other hand, rain will arrive at the end of the day. If you want to have a picnic, choose Saturday afternoon.",
+  q:"When is the best time for a picnic?", opts:["Sunday evening","Saturday afternoon","Sunday morning","Saturday morning in the rain"], a:1,
+  why:"Saturday is warm and fine; rain comes late Sunday. Choisissez donc samedi après-midi."},
+{ id:"housing", level:"B1", title:"Viewing an apartment", sub:"Rent, rooms, conditions",
+  lines:[["Agente","Voici le salon. L’appartement a deux chambres, et le loyer est de mille deux cents dollars par mois, chauffage compris."],["Visiteur","Et les animaux, sont-ils acceptés ? J’ai un petit chien."],["Agente","Oui, les petits animaux sont acceptés. En revanche, il n’y a pas de place de stationnement."]],
+  en:"Agent: Here is the living room. The apartment has two bedrooms, and the rent is 1,200 dollars a month, heating included. Visitor: And are animals accepted? I have a small dog. Agent: Yes, small animals are accepted. However, there is no parking space.",
+  q:"What is included in the rent, and what is missing?", opts:["Parking included, heating missing","Heating included, no parking space","Animals forbidden, parking included","Two bathrooms, no heating"], a:1,
+  why:"Chauffage compris means heating is included. En revanche signals the drawback: no parking."},
+{ id:"interview", level:"B1", title:"Job interview", sub:"Experience, strengths, availability",
+  lines:[["Recruteuse","Parlez-moi de votre expérience, s’il vous plaît."],["Candidate","J’ai travaillé pendant quatre ans dans un entrepôt, où je m’occupais des livraisons. Je suis organisée et je travaille bien en équipe."],["Recruteuse","Et vous pourriez commencer quand ?"],["Candidate","Je suis disponible dès lundi prochain."]],
+  en:"Recruiter: Tell me about your experience, please. Candidate: I worked for four years in a warehouse, where I was in charge of deliveries. I am organised and I work well in a team. Recruiter: And when could you start? Candidate: I am available from next Monday.",
+  q:"What was the candidate responsible for in her old job?", opts:["Hiring staff","Deliveries in a warehouse","Accounting","Driving trucks across Canada"], a:1,
+  why:"Je m’occupais des livraisons: she handled deliveries. S’occuper de means to be in charge of."},
+{ id:"remote", level:"B2", title:"Remote work debate", sub:"Opinion, concession, nuance",
+  lines:[["Animateur","Le télétravail rend-il les employés plus productifs ?"],["Invitée","D’une part, on gagne le temps du trajet et on se concentre mieux chez soi. D’autre part, les jeunes employés apprennent moins vite, car ils ne peuvent pas observer leurs collègues expérimentés."],["Invitée","À mon avis, la solution est un modèle hybride : deux ou trois jours au bureau, le reste à la maison."]],
+  en:"Host: Does remote work make employees more productive? Guest: On one hand, you save commuting time and concentrate better at home. On the other hand, young employees learn more slowly because they cannot observe experienced colleagues. In my opinion, the solution is a hybrid model: two or three days at the office, the rest at home.",
+  q:"What solution does the guest propose?", opts:["Full remote work for everyone","A hybrid model with some office days","Banning remote work","Four days at home, one at the office"], a:1,
+  why:"Un modèle hybride: deux ou trois jours au bureau, le reste à la maison."},
+{ id:"transport", level:"B2", title:"City transport", sub:"Argument, evidence, conclusion",
+  lines:[["Journaliste","La ville veut rendre les transports en commun gratuits. Est-ce une bonne idée ?"],["Expert","Bien que la mesure coûte cher, elle réduirait la circulation et la pollution. Cependant, il faudrait d’abord améliorer la fréquence des bus, sinon les usagers resteront dans leur voiture."],["Expert","En conclusion, la gratuité seule ne suffit pas ; c’est la qualité du service qui fera la différence."]],
+  en:"Journalist: The city wants to make public transport free. Is that a good idea? Expert: Although the measure is expensive, it would reduce traffic and pollution. However, bus frequency would first need to improve, otherwise users will stay in their cars. In conclusion, free fares alone are not enough; service quality will make the difference.",
+  q:"According to the expert, what must happen first?", opts:["Fares must double","Bus frequency must improve","Cars must be banned","The city must build a metro"], a:1,
+  why:"Il faudrait d’abord améliorer la fréquence des bus. Bien que + subjunctive and cependant mark the concession."}
+];
+
+/* ============================== SPEAKING PRESETS ============================== */
+var PRESETS = [
+{ group:"Task 1 · Talk about yourself", items:[
+  ["Je m’appelle… et je viens de…","My name is… and I come from…"],
+  ["Je travaille comme… depuis… ans.","I have worked as a… for… years."],
+  ["Dans ma famille, nous sommes… personnes.","There are… people in my family."],
+  ["Pendant mon temps libre, j’aime surtout…","In my free time, I especially like…"],
+  ["J’apprends le français parce que je veux vivre et travailler au Canada.","I am learning French because I want to live and work in Canada."],
+  ["Plus tard, j’aimerais m’installer dans une ville où je pourrai…","Later, I would like to settle in a city where I will be able to…"]
+]},
+{ group:"Task 2 · Interact and negotiate", items:[
+  ["Bonjour, je vous appelle au sujet de l’annonce pour l’appartement.","Hello, I am calling about the advertisement for the apartment."],
+  ["Pourriez-vous me donner plus de détails sur le prix et les conditions ?","Could you give me more details about the price and the conditions?"],
+  ["Est-ce que ce serait possible de visiter samedi matin ?","Would it be possible to visit on Saturday morning?"],
+  ["Le prix me semble un peu élevé. Est-ce qu’il y a une possibilité de réduction ?","The price seems a bit high to me. Is there any possibility of a reduction?"],
+  ["Si je comprends bien, le loyer comprend le chauffage, c’est exact ?","If I understand correctly, the rent includes heating, is that right?"],
+  ["D’accord, ça me convient. Que faut-il apporter comme documents ?","All right, that suits me. What documents do I need to bring?"]
+]},
+{ group:"Task 3 · Defend a viewpoint", items:[
+  ["À mon avis, c’est une question importante, et je suis plutôt pour.","In my opinion, this is an important question, and I am rather in favour."],
+  ["Tout d’abord, il faut reconnaître que…","First of all, we must recognise that…"],
+  ["Par exemple, dans mon pays, beaucoup de gens…","For example, in my country, many people…"],
+  ["Certes, certains diront que…, mais je pense que…","Admittedly, some will say that…, but I think that…"],
+  ["Bien que ce soit difficile, les avantages l’emportent sur les inconvénients.","Although it is difficult, the advantages outweigh the disadvantages."],
+  ["Pour conclure, je suis convaincu que c’est la meilleure solution.","To conclude, I am convinced that this is the best solution."]
+]}
+];
+
+/* ============================== NOTEBOOK DATA ============================== */
+var FALSE_FRIENDS = [
+["actuellement","currently, at present","actually = en fait"],
+["assister à","to attend (a meeting, a class)","to assist = aider"],
+["attendre","to wait for","to attend = assister à"],
+["blesser","to injure, to wound","to bless = bénir"],
+["la cave","the cellar / basement","a cave = une grotte"],
+["demander","to ask (for)","to demand = exiger"],
+["éventuellement","possibly, if need be","eventually = finalement, à la fin"],
+["la librairie","the bookshop","a library = une bibliothèque"],
+["passer un examen","to take / sit an exam","to pass = réussir (un examen)"],
+["prétendre","to claim, to assert","to pretend = faire semblant"],
+["rester","to stay, to remain","to rest = se reposer"],
+["sensible","sensitive","sensible = raisonnable"],
+["supporter","to tolerate, to put up with","to support = soutenir"],
+["sympathique","nice, friendly (of a person)","sympathetic = compatissant"]
+];
+
+var MISTAKES = [
+["Je suis vingt-cinq ans.","J’ai vingt-cinq ans.","Age uses avoir, never être. Same family: j’ai faim (hungry), j’ai soif (thirsty), j’ai peur (afraid), j’ai froid (cold)."],
+["Je suis fini mon travail.","J’ai fini mon travail.","Finir takes avoir in the passé composé. Je suis fini would mean “I am finished” as in ruined. Only the small être family and reflexives use être."],
+["J’habite ici depuis deux ans, je suis venu en 2024. (said as: je suis habité…)","J’habite ici depuis deux ans.","With depuis and something still true, French uses the present tense where English uses “have lived”."],
+["Je regarde pour un emploi.","Je cherche un emploi. / Je postule à un poste.","Regarder means to look at. To look for is chercher; to apply for a job is postuler à."],
+["Je vais te manquer. (meaning: I will miss you)","Tu vas me manquer.","Manquer works backwards: tu me manques = I miss you, literally “you are missing to me”."],
+["Actuellement, je ne suis pas d’accord avec toi. (meaning: actually)","En fait, je ne suis pas d’accord avec toi.","Actuellement means currently. Actually is en fait or en réalité."],
+["Je suis très sensible, je prends des décisions logiques. (meaning: sensible)","Je suis raisonnable.","Sensible in French means sensitive. A sensible person is raisonnable."],
+["J’attends pour le bus.","J’attends le bus.","Attendre takes a direct object, no preposition. Same with chercher, écouter, regarder: no “for” needed."],
+["Beaucoup des gens parlent français.","Beaucoup de gens parlent français.","After quantities (beaucoup de, un peu de, trop de, assez de) it is always de, never des."],
+["Je vais à France et à Canada.","Je vais en France et au Canada.","En + feminine country, au + masculine country, aux + plural, à + city: en France, au Canada, aux États-Unis, à Montréal."],
+["Si je serais riche, je voyagerais.","Si j’étais riche, je voyagerais.","After si, never the conditional. Si + imparfait → conditionnel in the other half."],
+["Je veux que je parte demain.","Je veux partir demain.","Que + subjunctive needs a change of subject. Same subject, use the infinitive: je veux partir, il faut partir."]
+];
+
+var VERBS = [
+["être","to be",["je","suis"],["tu","es"],["il / elle","est"],["nous","sommes"],["vous","êtes"],["ils / elles","sont"]],
+["avoir","to have",["j’","ai"],["tu","as"],["il / elle","a"],["nous","avons"],["vous","avez"],["ils / elles","ont"]],
+["aller","to go",["je","vais"],["tu","vas"],["il / elle","va"],["nous","allons"],["vous","allez"],["ils / elles","vont"]],
+["faire","to do / make",["je","fais"],["tu","fais"],["il / elle","fait"],["nous","faisons"],["vous","faites"],["ils / elles","font"]],
+["pouvoir","can / to be able",["je","peux"],["tu","peux"],["il / elle","peut"],["nous","pouvons"],["vous","pouvez"],["ils / elles","peuvent"]],
+["vouloir","to want",["je","veux"],["tu","veux"],["il / elle","veut"],["nous","voulons"],["vous","voulez"],["ils / elles","veulent"]],
+["venir","to come",["je","viens"],["tu","viens"],["il / elle","vient"],["nous","venons"],["vous","venez"],["ils / elles","viennent"]],
+["prendre","to take",["je","prends"],["tu","prends"],["il / elle","prend"],["nous","prenons"],["vous","prenez"],["ils / elles","prennent"]],
+["parler","to speak (-er pattern)",["je","parle"],["tu","parles"],["il / elle","parle"],["nous","parlons"],["vous","parlez"],["ils / elles","parlent"]]
+];
+
+var TENSES = [
+["Passé composé","avoir / être (present) + past participle","Completed past events. J’ai mangé, elle est arrivée, nous nous sommes levés. Participles: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu); irregulars: été, eu, fait, dit, pris, vu, venu."],
+["Imparfait","nous form stem + -ais, -ais, -ait, -ions, -iez, -aient","Background, habits, descriptions in the past. Je parlais, nous finissions. Only être is irregular: j’étais."],
+["Futur simple","infinitive + -ai, -as, -a, -ons, -ez, -ont","Plans and predictions. Je parlerai, nous finirons. Irregular stems: je serai, j’aurai, j’irai, je ferai, je pourrai, je viendrai."],
+["Conditionnel","futur stem + imparfait endings","Politeness, wishes, hypotheticals. Je voudrais, ce serait, on pourrait. Si j’avais le temps, je voyagerais."],
+["Subjonctif présent","ils form stem + -e, -es, -e, -ions, -iez, -ent","After il faut que, bien que, pour que, je veux que, je suis content que… Que je parle, que nous parlions. Irregulars: que je sois, que tu aies, qu’il aille, que nous fassions, que vous puissiez, qu’ils sachent."],
+["Plus-que-parfait","avoir / être (imparfait) + past participle","The past before the past, and reported speech. J’avais déjà mangé quand il est arrivé. Elle a dit qu’elle avait accepté le poste."]
+];
+
+var FLASHCARDS = [
+["pourtant","yet, however","Il est fatigué, pourtant il continue."],
+["en revanche","on the other hand","Le centre est animé ; en revanche, les loyers y sont élevés."],
+["d’ailleurs","besides, by the way","C’est un bon restaurant. D’ailleurs, j’y vais souvent."],
+["bien que (+ subjunctive)","although","Bien qu’il pleuve, nous sortirons."],
+["malgré","despite","Malgré la pluie, nous sommes sortis."],
+["cependant","however","Cependant, il faut rester prudent."],
+["en effet","indeed","En effet, les prix ont augmenté."],
+["par conséquent","consequently","Par conséquent, nous devons agir vite."],
+["autrement dit","in other words","Autrement dit, ce n’est pas possible."],
+["il s’agit de","it is about / it concerns","Il s’agit d’un problème important."],
+["avoir besoin de","to need","J’ai besoin d’aide."],
+["avoir l’intention de","to intend to","J’ai l’intention de déménager."],
+["se rendre compte que","to realise that","Je me suis rendu compte que j’avais oublié mes clés."],
+["s’occuper de","to be in charge of / look after","Elle s’occupe des livraisons."],
+["postuler à un poste","to apply for a job","Je postule à un poste d’assistant."],
+["un entretien d’embauche","a job interview","J’ai un entretien d’embauche demain."],
+["les nouveaux arrivants","newcomers","Les nouveaux arrivants ont besoin de soutien."],
+["le loyer","the rent","Le loyer est de mille dollars par mois."],
+["déménager","to move house","Nous déménageons en juillet."],
+["peu fiable","unreliable","Ce bus est peu fiable le matin."],
+["les avantages l’emportent sur les inconvénients","the advantages outweigh the disadvantages","En conclusion, les avantages l’emportent sur les inconvénients."],
+["en ce qui me concerne","as far as I am concerned","En ce qui me concerne, je suis pour."],
+["cela dépend de","it depends on","Cela dépend de la situation."],
+["je tiens à préciser que","I want to make clear that","Je tiens à préciser que je ne suis pas d’accord."],
+["avoir hâte de","to look forward to","J’ai hâte de commencer mon nouveau travail."],
+["au lieu de","instead of","Au lieu de prendre la voiture, je marche."],
+["grâce à","thanks to (positive)","Grâce à son aide, j’ai réussi."],
+["à cause de","because of (negative)","À cause de la neige, le vol est annulé."]
+];
+
+var ROUTINE = [
+["listen","Listening · 15 min","One drill in the Listening Lab, blind mode first, transcript after."],
+["cards","Flashcards · 10 min","Clear the deck. Say each French phrase out loud before flipping."],
+["speak","Speaking · 10 min","Shadow three preset phrases, then record yourself answering one Task 1 question."],
+["read","Reading · 10 min","One short article or exam-style text. Note five new words with their articles."],
+["write","Writing · 10 min","Five to eight sentences: your day, an opinion, or a mini message. Check verb endings."],
+["review","Error review · 5 min","Re-read yesterday’s mistakes. Say the corrected versions out loud."]
+];
+</script>
+
+<script>
+"use strict";
+/* ============================== STATE ============================== */
+var STORE_KEY = "tcf-francais-progress-v1";
+var state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{} };
+try {
+  var saved = window.localStorage.getItem(STORE_KEY);
+  if (saved) { var parsed = JSON.parse(saved); if (parsed && typeof parsed === "object") state = Object.assign(state, parsed); }
+} catch (e) { /* storage unavailable: progress lasts for this session only */ }
+function save(){
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  renderStats();
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+/* ============================== SPEECH ============================== */
+var frenchVoices = [];
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  var all = window.speechSynthesis.getVoices() || [];
+  frenchVoices = all.filter(function(v){ return /^fr/i.test(v.lang || ""); });
+  frenchVoices.sort(function(a,b){
+    var score = function(v){ return /^fr-ca/i.test(v.lang) ? 0 : /^fr-fr/i.test(v.lang) ? 1 : 2; };
+    return score(a) - score(b);
+  });
+  var sel = $("#voice-select");
+  if (!sel) return;
+  if (frenchVoices.length){
+    sel.innerHTML = frenchVoices.map(function(v,i){
+      return '<option value="' + i + '">' + esc(v.name) + " (" + esc(v.lang) + ")</option>";
+    }).join("");
+    $("#voice-note").textContent = frenchVoices.length + " French voice" + (frenchVoices.length > 1 ? "s" : "") +
+      " found on this device. Canadian French (fr-CA) is listed first when available.";
+  } else {
+    sel.innerHTML = '<option value="">No French voice installed — using device default</option>';
+    $("#voice-note").textContent = "No French voice was found on this device, so playback may use your default voice with French pronunciation requested. " +
+      "On most phones you can add a French voice in your system text-to-speech settings, then reload this page.";
+  }
+}
+function currentVoice(){
+  var sel = $("#voice-select");
+  if (sel && sel.value !== "" && frenchVoices[Number(sel.value)]) return frenchVoices[Number(sel.value)];
+  return frenchVoices[0] || null;
+}
+function speak(text, rate){
+  if (!("speechSynthesis" in window)) {
+    $("#voice-note").textContent = "Speech synthesis is not supported in this browser. Try a recent version of Chrome, Edge, Safari, or Firefox.";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  var v = currentVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-CA"; }
+  u.rate = rate || 1;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak(){ if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+document.addEventListener("click", function(ev){
+  var btn = ev.target.closest ? ev.target.closest("[data-speak]") : null;
+  if (btn) speak(decodeURIComponent(btn.getAttribute("data-speak")), 0.92);
+});
+
+/* ============================== VIEWS ============================== */
+function showView(name){
+  $all("section.view").forEach(function(s){ s.classList.toggle("active", s.id === "view-" + name); });
+  $all("nav.tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-view") === name ? "true" : "false"); });
+  $("#hero").style.display = name === "roadmap" ? "" : "none";
+  try { history.replaceState(null, "", "#" + name); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$all("nav.tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
+});
+
+/* ============================== ROADMAP + LESSONS ============================== */
+function renderRoad(){
+  $("#road").innerHTML = STAGES.map(function(st, i){
+    var done = !!state.done[st.id];
+    var q = state.quiz[st.id];
+    return '<li class="stage' + (done ? " done" : "") + '">' +
+      '<div class="node" aria-hidden="true">' + (done ? "✓" : esc(st.node)) + "</div>" +
+      '<button class="stage-card" data-stage="' + st.id + '" aria-label="Open lesson: ' + esc(st.title) + '">' +
+        '<span class="meta">Stage ' + (i + 1) + " · " + esc(st.level) + " · " + esc(st.weeks) + "</span>" +
+        "<h3>" + esc(st.title) + "</h3>" +
+        "<p>" + esc(st.goal) + "</p>" +
+        '<span class="chips">' + st.topics.map(function(t){ return '<span class="chip">' + esc(t) + "</span>"; }).join("") + "</span>" +
+        '<span class="foot">' +
+          (done ? '<span class="done-tag">✓ Completed</span>' : "") +
+          (q ? "<span>Best quiz: " + q.score + " / " + q.total + "</span>" : "") +
+          '<span class="open">Open lesson →</span>' +
+        "</span>" +
+      "</button></li>";
+  }).join("");
+  $all("[data-stage]").forEach(function(b){
+    b.addEventListener("click", function(){ openLesson(b.getAttribute("data-stage")); });
+  });
+}
+
+var currentStage = null;
+function openLesson(id){
+  var st = STAGES.filter(function(s){ return s.id === id; })[0];
+  if (!st) return;
+  currentStage = st;
+  var idx = STAGES.indexOf(st);
+  var answered = {};
+  var html = "";
+  html += '<span class="meta">Stage ' + (idx + 1) + " · " + esc(st.level) + " · " + esc(st.weeks) + "</span>";
+  html += "<h3>" + esc(st.title) + "</h3>";
+  st.intro.forEach(function(p){ html += "<p>" + esc(p) + "</p>"; });
+  html += "<h4>What to learn</h4>";
+  st.points.forEach(function(pt){
+    html += '<p class="point"><b>' + esc(pt[0]) + ".</b> " + esc(pt[1]) + "</p>";
+  });
+  html += "<h4>Example sentences</h4><ul class=\"examples\">";
+  st.examples.forEach(function(ex){
+    html += '<li><span class="txt"><span class="f" lang="fr">' + esc(ex[0]) + '</span><span class="e">' + esc(ex[1]) +
+      '</span></span><button class="listen-btn" data-speak="' + encodeURIComponent(ex[0]) + '" aria-label="Listen: ' + esc(ex[0]) + '">▶ Listen</button></li>';
+  });
+  html += "</ul><h4>Key vocabulary</h4><ul class=\"vocab\">";
+  st.vocab.forEach(function(v){
+    html += '<li><span class="f" lang="fr">' + esc(v[0]) + '</span><span class="e">' + esc(v[1]) + "</span></li>";
+  });
+  html += "</ul><h4>Check yourself</h4>";
+  st.quiz.forEach(function(item, qi){
+    html += '<div class="quiz-q" data-q="' + qi + '"><p class="q">' + (qi + 1) + ". " + esc(item.q) + '</p><div class="opts">';
+    item.opts.forEach(function(opt, oi){
+      html += '<button data-opt="' + oi + '">' + esc(opt) + "</button>";
+    });
+    html += '</div><p class="why" role="status"></p></div>';
+  });
+  html += '<p class="quiz-result" id="quiz-result" role="status"></p>';
+  html += '<div class="btn-row">' +
+    '<button class="btn" id="mark-done">' + (state.done[st.id] ? "✓ Stage completed — tap to undo" : "Mark stage complete") + "</button>" +
+    '<button class="btn ghost" id="retake">Retake quiz</button>' +
+    (idx < STAGES.length - 1 ? '<button class="btn ghost" id="next-stage">Next stage →</button>' : "") +
+    "</div>";
+
+  var lesson = $("#lesson");
+  lesson.innerHTML = html;
+  lesson.hidden = false;
+  lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  $all(".quiz-q", lesson).forEach(function(qEl){
+    var qi = Number(qEl.getAttribute("data-q"));
+    var item = st.quiz[qi];
+    $all("[data-opt]", qEl).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if (answered[qi] !== undefined) return;
+        var oi = Number(btn.getAttribute("data-opt"));
+        answered[qi] = oi;
+        $all("[data-opt]", qEl).forEach(function(b, bi){
+          b.disabled = true;
+          if (bi === item.a) b.classList.add("right");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        var why = $(".why", qEl);
+        why.textContent = (oi === item.a ? "Correct. " : "Not quite. ") + item.why;
+        why.classList.add("show");
+        if (Object.keys(answered).length === st.quiz.length){
+          var score = st.quiz.reduce(function(n, it, i){ return n + (answered[i] === it.a ? 1 : 0); }, 0);
+          var prev = state.quiz[st.id];
+          if (!prev || score > prev.score) state.quiz[st.id] = { score: score, total: st.quiz.length };
+          save(); renderRoad();
+          $("#quiz-result").textContent = "You scored " + score + " / " + st.quiz.length + "." +
+            (score === st.quiz.length ? " Perfect. Mark the stage complete and move on." :
+             score >= st.quiz.length - 1 ? " Strong. Re-read the explanation you missed, then mark it complete." :
+             " Re-read the lesson points above and retake the quiz. That loop is the learning.");
+        }
+      });
+    });
+  });
+  $("#mark-done").addEventListener("click", function(){
+    if (state.done[st.id]) delete state.done[st.id]; else state.done[st.id] = true;
+    save(); renderRoad();
+    this.textContent = state.done[st.id] ? "✓ Stage completed — tap to undo" : "Mark stage complete";
+  });
+  $("#retake").addEventListener("click", function(){ openLesson(st.id); });
+  var next = $("#next-stage");
+  if (next) next.addEventListener("click", function(){ openLesson(STAGES[idx + 1].id); });
+}
+
+/* ============================== LISTENING LAB ============================== */
+var currentDrill = DRILLS[0];
+var drillBlind = true, drillRevealed = false, drillRate = 0.95;
+function renderDrillList(){
+  $("#drill-list").innerHTML = DRILLS.map(function(d){
+    return '<button data-drill="' + d.id + '" aria-pressed="' + (d.id === currentDrill.id) + '">' +
+      '<span class="lvl">' + esc(d.level) + (state.drills[d.id] ? ' · <span class="tick">✓ done</span>' : "") + "</span>" +
+      '<span class="ttl">' + esc(d.title) + '</span><span class="sub">' + esc(d.sub) + "</span></button>";
+  }).join("");
+  $all("[data-drill]").forEach(function(b){
+    b.addEventListener("click", function(){
+      currentDrill = DRILLS.filter(function(d){ return d.id === b.getAttribute("data-drill"); })[0];
+      drillRevealed = false;
+      renderDrillList(); renderDrill();
+    });
+  });
+}
+function renderDrill(){
+  var d = currentDrill;
+  var showText = !drillBlind || drillRevealed;
+  var html = '<span class="meta" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">' +
+    esc(d.level) + " · " + esc(d.sub) + "</span>";
+  html += '<h3 style="font-family:var(--serif);font-size:1.7rem;margin:4px 0 6px">' + esc(d.title) + "</h3>";
+  html += '<p style="color:var(--ink-2);margin:0">Listen first. Answer the question. Then reveal the transcript and listen again while reading.</p>';
+  html += '<div class="controls">' +
+    '<button class="btn accent" id="drill-play">▶&nbsp; Play</button>' +
+    '<button class="btn ghost" id="drill-stop">■&nbsp; Stop</button>' +
+    '<div class="field"><label for="drill-rate">Speed · <span id="drill-rate-val">' + drillRate.toFixed(2) + '×</span></label>' +
+    '<input type="range" id="drill-rate" min="0.5" max="1.5" step="0.05" value="' + drillRate + '"></div>' +
+    '<button class="toggle" id="drill-blind" aria-pressed="' + drillBlind + '"><span class="dot"></span>Blind mode</button>' +
+    (showText ? "" : '<button class="btn ghost" id="drill-reveal">Reveal transcript</button>') +
+    "</div>";
+  if (showText){
+    html += '<div class="transcript" lang="fr">' + d.lines.map(function(l){
+      return '<p class="line"><span class="who">' + esc(l[0]) + '</span><br><span class="f">' + esc(l[1]) + "</span></p>";
+    }).join("") + '<p class="en" lang="en">' + esc(d.en) + "</p></div>";
+  } else {
+    html += '<div class="transcript"><p class="blind-note">Transcript hidden. Ears only, like the real exam. Press play, answer below, then reveal.</p></div>';
+  }
+  html += '<div class="quiz-q" style="margin-top:26px"><p class="q">' + esc(d.q) + '</p><div class="opts">' +
+    d.opts.map(function(o, i){ return '<button data-drill-opt="' + i + '">' + esc(o) + "</button>"; }).join("") +
+    '</div><p class="why" id="drill-why" role="status"></p></div>';
+
+  $("#drill-panel").innerHTML = html;
+  $("#drill-play").addEventListener("click", function(){
+    speak(d.lines.map(function(l){ return l[1]; }).join(" "), drillRate);
+  });
+  $("#drill-stop").addEventListener("click", stopSpeak);
+  $("#drill-rate").addEventListener("input", function(){
+    drillRate = Number(this.value);
+    $("#drill-rate-val").textContent = drillRate.toFixed(2) + "×";
+  });
+  $("#drill-blind").addEventListener("click", function(){
+    drillBlind = !drillBlind;
+    if (!drillBlind) drillRevealed = true;
+    renderDrill();
+  });
+  var reveal = $("#drill-reveal");
+  if (reveal) reveal.addEventListener("click", function(){ drillRevealed = true; renderDrill(); });
+  $all("[data-drill-opt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var oi = Number(btn.getAttribute("data-drill-opt"));
+      var why = $("#drill-why");
+      if (oi === d.a){
+        btn.classList.add("right");
+        $all("[data-drill-opt]").forEach(function(b){ b.disabled = true; });
+        why.textContent = "Correct. " + d.why + " Now reveal the transcript and listen once more while reading.";
+        why.classList.add("show");
+        state.drills[d.id] = true; save(); renderDrillList();
+      } else {
+        btn.classList.add("wrong"); btn.disabled = true;
+        why.textContent = "Not that one. Listen again, focusing on the numbers and key nouns, then try another answer.";
+        why.classList.add("show");
+      }
+    });
+  });
+}
+
+/* ============================== PRONUNCIATION ============================== */
+$("#tts-rate").addEventListener("input", function(){
+  $("#tts-rate-val").textContent = Number(this.value).toFixed(2) + "×";
+});
+$("#tts-speak").addEventListener("click", function(){
+  var text = $("#tts-text").value.trim();
+  if (text) speak(text, Number($("#tts-rate").value));
+});
+$("#tts-stop").addEventListener("click", stopSpeak);
+$("#presets").innerHTML = PRESETS.map(function(g){
+  return "<h4>" + esc(g.group) + '</h4><div class="preset-grid">' + g.items.map(function(it){
+    return '<button data-preset="' + encodeURIComponent(it[0]) + '"><span class="f" lang="fr">' + esc(it[0]) +
+      '</span><span class="e">' + esc(it[1]) + "</span></button>";
+  }).join("") + "</div>";
+}).join("");
+$all("[data-preset]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var text = decodeURIComponent(b.getAttribute("data-preset"));
+    $("#tts-text").value = text;
+    speak(text, Number($("#tts-rate").value));
+    $("#tts-text").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+
+/* ============================== NOTEBOOK ============================== */
+$all(".nb-nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $all(".nb-nav button").forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    $all(".nb-pane").forEach(function(p){ p.classList.toggle("active", p.id === "pane-" + b.getAttribute("data-pane")); });
+  });
+});
+
+$("#pane-false-friends").innerHTML =
+  '<p class="section-sub">Words that look like English and mean something else. These are the ones that embarrass you in writing and trap you in listening.</p>' +
+  '<table class="ref"><thead><tr><th>French</th><th>Actually means</th><th>Not to confuse with</th></tr></thead><tbody>' +
+  FALSE_FRIENDS.map(function(r){
+    return '<tr><td class="f" lang="fr">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
+  }).join("") + "</tbody></table>";
+
+$("#pane-mistakes").innerHTML =
+  '<p class="section-sub">The errors English speakers make on repeat, with the corrected version. When you catch yourself writing the crossed-out line, you are learning.</p>' +
+  MISTAKES.map(function(m){
+    return '<div class="mistake"><span class="wrong-line" lang="fr">' + esc(m[0]) + '</span><br>' +
+      '<span class="right-line" lang="fr">' + esc(m[1]) + "</span><p>" + esc(m[2]) + "</p></div>";
+  }).join("");
+
+$("#pane-verbs").innerHTML =
+  '<p class="section-sub">Present tense of the verbs that carry the language, then the tense formulas. If you know être, avoir, aller, and faire cold, half of every sentence is already built.</p>' +
+  '<div class="verb-grid">' + VERBS.map(function(v){
+    return '<div class="verb-card"><h4 lang="fr">' + esc(v[0]) + '</h4><p class="gloss">' + esc(v[1]) + "</p><ul>" +
+      v.slice(2).map(function(pair){
+        return '<li><span lang="fr">' + esc(pair[0]) + '</span><span lang="fr">' + esc(pair[1]) + "</span></li>";
+      }).join("") + "</ul></div>";
+  }).join("") + "</div>" +
+  '<div class="tense-notes">' + TENSES.map(function(t){
+    return '<div class="mistake"><span class="formula">' + esc(t[0]) + "</span> — " + esc(t[1]) + "<p>" + esc(t[2]) + "</p></div>";
+  }).join("") + "</div>";
+
+/* flashcards */
+var deck = FLASHCARDS.map(function(_, i){ return i; })
+  .sort(function(a, b){ return (state.cards[a] ? 1 : 0) - (state.cards[b] ? 1 : 0); });
+var cardPos = 0, cardFlipped = false;
+function renderCard(){
+  if (cardPos >= deck.length) cardPos = 0;
+  var card = FLASHCARDS[deck[cardPos]];
+  var known = Object.keys(state.cards).filter(function(k){ return state.cards[k]; }).length;
+  $("#flash").innerHTML = cardFlipped
+    ? '<span class="side">Meaning</span><span class="big">' + esc(card[1]) + '</span>' +
+      '<span class="small" lang="fr">“' + esc(card[2]) + '”</span><span class="hint">Tap to flip back</span>'
+    : '<span class="side">Français</span><span class="big" lang="fr">' + esc(card[0]) + '</span>' +
+      '<span class="hint">Say it out loud, guess the meaning, then tap to flip</span>';
+  $("#flash-meta").textContent = "Card " + (cardPos + 1) + " of " + deck.length + " · " + known + " known";
+}
+$("#flash").addEventListener("click", function(){ cardFlipped = !cardFlipped; renderCard(); });
+$("#card-know").addEventListener("click", function(){
+  var idx = deck.splice(cardPos, 1)[0];
+  state.cards[idx] = true; save();
+  deck.push(idx);
+  cardFlipped = false; renderCard();
+});
+$("#card-again").addEventListener("click", function(){
+  var idx = deck.splice(cardPos, 1)[0];
+  delete state.cards[idx]; save();
+  deck.splice(Math.min(cardPos + 3, deck.length), 0, idx);
+  cardFlipped = false; renderCard();
+});
+$("#card-shuffle").addEventListener("click", function(){
+  for (var i = deck.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+  }
+  cardPos = 0; cardFlipped = false; renderCard();
+});
+
+/* daily routine */
+function dateKey(d){
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function renderRoutine(){
+  var today = dateKey(new Date());
+  var doneToday = state.routine[today] || [];
+  $("#routine").innerHTML = ROUTINE.map(function(r){
+    var on = doneToday.indexOf(r[0]) !== -1;
+    return '<button data-routine="' + r[0] + '" aria-pressed="' + on + '">' +
+      '<span class="box">✓</span><span class="r-txt"><b>' + esc(r[1]) + "</b><span>" + esc(r[2]) + "</span></span></button>";
+  }).join("");
+  $all("[data-routine]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-routine");
+      var list = state.routine[today] || (state.routine[today] = []);
+      var at = list.indexOf(id);
+      if (at === -1) list.push(id); else list.splice(at, 1);
+      if (!list.length) delete state.routine[today];
+      save(); renderRoutine();
+    });
+  });
+  var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var html = "";
+  for (var back = 6; back >= 0; back--){
+    var d = new Date(); d.setDate(d.getDate() - back);
+    var n = (state.routine[dateKey(d)] || []).length;
+    var cls = n >= ROUTINE.length ? "full" : n > 0 ? "part" : "";
+    html += '<div class="day ' + cls + '"><b>' + d.getDate() + "</b><span>" + days[d.getDay()] + "</span><span>" +
+      (n ? n + "/" + ROUTINE.length : "·") + "</span></div>";
+  }
+  $("#week").innerHTML = html;
+  $("#routine-note").textContent = doneToday.length >= ROUTINE.length
+    ? "Full routine done today. That is exactly how B2 gets built."
+    : doneToday.length + " of " + ROUTINE.length + " blocks done today. Even two blocks keep the chain alive.";
+}
+
+/* ============================== STATS + RESET ============================== */
+function renderStats(){
+  var doneCount = STAGES.filter(function(s){ return state.done[s.id]; }).length;
+  $("#stat-lessons").textContent = doneCount + " / " + STAGES.length;
+  var scores = Object.keys(state.quiz).map(function(k){ return state.quiz[k].score / state.quiz[k].total; });
+  $("#stat-quiz").textContent = scores.length
+    ? Math.round(100 * scores.reduce(function(a, b){ return a + b; }, 0) / scores.length) + "%"
+    : "—";
+  $("#stat-cards").textContent = Object.keys(state.cards).filter(function(k){ return state.cards[k]; }).length;
+  $("#stat-days").textContent = Object.keys(state.routine).filter(function(k){ return (state.routine[k] || []).length; }).length;
+}
+var resetArmed = false;
+$("#reset-progress").addEventListener("click", function(){
+  if (!resetArmed){
+    resetArmed = true;
+    this.textContent = "Tap again to erase all progress on this device";
+    var btn = this;
+    setTimeout(function(){ resetArmed = false; btn.textContent = "Reset all progress"; }, 4000);
+    return;
+  }
+  state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{} };
+  save(); renderRoad(); renderDrillList(); renderCard(); renderRoutine();
+  $("#lesson").hidden = true;
+  this.textContent = "Progress erased";
+  resetArmed = false;
+});
+
+/* ============================== INIT ============================== */
+renderRoad();
+renderDrillList();
+renderDrill();
+renderCard();
+renderRoutine();
+renderStats();
+var startView = (location.hash || "").replace("#", "");
+if (["roadmap","listening","speak","notebook"].indexOf(startView) !== -1 && startView !== "roadmap") {
+  showView(startView);
+}
+</script>
+</body>
+</html>
