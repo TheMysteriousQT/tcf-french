@@ -281,6 +281,23 @@
   footer p{max-width:70ch}
   .reset-zone{margin-top:18px}
 
+
+  /* ---------- exam practice ---------- */
+  .disclaimer{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:0 0 24px;max-width:760px}
+  .disclaimer b{color:var(--accent)}
+  .exam-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+  .exam-nav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:2.5rem}
+  .exam-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .exam-pane{display:none}.exam-pane.active{display:block}
+  .q-text{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-family:var(--serif);font-size:1.08rem;white-space:pre-line;margin:16px 0}
+  .timer{font-family:var(--serif);font-size:1.6rem;font-weight:700}
+  .timer.low{color:var(--bad)}
+  .wordcount{font-weight:700}.wordcount.ok{color:var(--good)}.wordcount.out{color:var(--bad)}
+  .rubric{margin:14px 0;padding-left:22px}.rubric li{margin:6px 0}
+  .skeleton{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+  .skeleton p{margin:8px 0;font-family:var(--serif)}
+  .mock-meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 16px;color:var(--ink-2)}
+
   @media (max-width:720px){
     .exam-strip{grid-template-columns:1fr 1fr}
     .lesson{padding:22px 18px}
@@ -305,6 +322,7 @@
       <button role="tab" data-view="listening" aria-selected="false">Listening Lab</button>
       <button role="tab" data-view="speak" aria-selected="false">Pronunciation</button>
       <button role="tab" data-view="notebook" aria-selected="false">Notebook</button>
+      <button role="tab" data-view="exam" aria-selected="false">Past Questions</button>
     </nav>
   </div>
 </header>
@@ -403,6 +421,42 @@
       <div class="routine" id="routine"></div>
       <div class="week" id="week" aria-label="Last seven days"></div>
       <p class="voice-note" id="routine-note"></p>
+    </div>
+  </section>
+
+
+  <!-- ============ EXAM PRACTICE ============ -->
+  <section class="view" id="view-exam" aria-label="Exam practice">
+    <h2 class="section-title">Past Questions practice</h2>
+    <p class="section-sub">Train in the real TCF Canada format: listening and reading questions that climb from A1 to B2, the three writing tasks, the three speaking tasks, and a timed mock test.</p>
+    <div class="disclaimer"><b>Original practice, not real past papers.</b> Every question, text, and prompt here was written for Parle Canada in the style and format of the TCF Canada. These are not actual exam questions and are not from France Éducation international.</div>
+    <div class="exam-nav" role="tablist" aria-label="Exam practice sections">
+      <button role="tab" data-exam-pane="ex-listening" aria-selected="true">Listening</button>
+      <button role="tab" data-exam-pane="ex-reading" aria-selected="false">Reading</button>
+      <button role="tab" data-exam-pane="ex-writing" aria-selected="false">Writing</button>
+      <button role="tab" data-exam-pane="ex-speaking" aria-selected="false">Speaking</button>
+      <button role="tab" data-exam-pane="ex-mock" aria-selected="false">Mock test</button>
+    </div>
+    <div class="exam-pane active" id="pane-ex-listening">
+      <p class="section-sub">Press play and answer from what you hear. The transcript, translation, and explanation appear after you answer, like checking your work after the real paper.</p>
+      <div class="drill-list" id="ex-listen-list"></div>
+      <div class="panel" id="ex-listen-panel"></div>
+    </div>
+    <div class="exam-pane" id="pane-ex-reading">
+      <p class="section-sub">Short everyday texts, then one question each. In the real paper you get about ninety seconds per question, so read for the answer, not for every word.</p>
+      <div class="drill-list" id="ex-read-list"></div>
+      <div class="panel" id="ex-read-panel"></div>
+    </div>
+    <div class="exam-pane" id="pane-ex-writing">
+      <p class="section-sub">The three writing tasks, with the real word counts. Write in the box, watch the counter, and use the skeleton and self-check list before you call it done. In the exam all three tasks share 60 minutes.</p>
+      <div id="ex-writing-list"></div>
+    </div>
+    <div class="exam-pane" id="pane-ex-speaking">
+      <p class="section-sub">The three speaking tasks with exam timing. Use the timers, speak out loud, and lean on the phrase frames until they become automatic.</p>
+      <div id="ex-speaking-list"></div>
+    </div>
+    <div class="exam-pane" id="pane-ex-mock">
+      <div class="panel" id="ex-mock-panel"></div>
     </div>
   </section>
 
@@ -928,7 +982,7 @@ var ROUTINE = [
 "use strict";
 /* ============================== STATE ============================== */
 var STORE_KEY = "tcf-francais-progress-v1";
-var state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{} };
+var state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{}, exam:{}, mock:null };
 try {
   var saved = window.localStorage.getItem(STORE_KEY);
   if (saved) { var parsed = JSON.parse(saved); if (parsed && typeof parsed === "object") state = Object.assign(state, parsed); }
@@ -1342,12 +1396,342 @@ $("#reset-progress").addEventListener("click", function(){
     setTimeout(function(){ resetArmed = false; btn.textContent = "Reset all progress"; }, 4000);
     return;
   }
-  state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{} };
-  save(); renderRoad(); renderDrillList(); renderCard(); renderRoutine();
+  state = { done:{}, quiz:{}, drills:{}, cards:{}, routine:{}, exam:{}, mock:null };
+  save(); renderRoad(); renderDrillList(); renderCard(); renderRoutine(); renderExamList("listening"); renderExamList("reading"); renderMockHome();
   $("#lesson").hidden = true;
   this.textContent = "Progress erased";
   resetArmed = false;
 });
+
+
+/* ============================== EXAM PRACTICE (original, TCF format) ============================== */
+var EXAM_LISTENING = [
+{id:"el1",level:"A1",title:"At the bakery",audio:"Bonjour madame. Je voudrais deux croissants et un pain au chocolat, s’il vous plaît. Ça fait combien ? — Ça fait quatre euros cinquante. — Voilà cinq euros. — Merci, et voici votre monnaie.",
+en:"Hello. I would like two croissants and a chocolate pastry, please. How much is it? — That is four euros fifty. — Here are five euros. — Thank you, and here is your change.",
+q:"How much does the customer pay in total?",opts:["€2.00","€4.50","€5.00","€9.50"],a:1,why:"The price is « quatre euros cinquante » (€4.50). Five euros is the note she hands over, not the price. TCF listening loves this trap: two numbers, only one answers the question."},
+{id:"el2",level:"A1",title:"Train announcement",audio:"Attention, voyageurs. Le train pour Québec partira du quai numéro trois à quinze heures vingt. Le train pour Montréal est retardé de vingt minutes.",
+en:"Attention, passengers. The train to Québec City will leave from platform three at 3:20 p.m. The train to Montreal is delayed by twenty minutes.",
+q:"From which platform does the Québec City train leave?",opts:["Platform 2","Platform 3","Platform 15","Platform 20"],a:1,why:"« du quai numéro trois » — platform three. The other numbers are the time (15h20) and the Montreal delay (20 minutes)."},
+{id:"el3",level:"A2",title:"Voicemail from a friend",audio:"Salut Nadia, c’est Karim. Je suis désolé, je ne peux pas venir au cinéma ce soir parce que je dois travailler tard. On peut y aller samedi après-midi si tu veux. Rappelle-moi quand tu peux. À bientôt !",
+en:"Hi Nadia, it is Karim. Sorry, I cannot come to the cinema tonight because I have to work late. We can go on Saturday afternoon if you like. Call me back when you can. See you soon!",
+q:"Why can Karim not go to the cinema tonight?",opts:["He is ill","He has to work late","He has no money","He is travelling"],a:1,why:"« je dois travailler tard » — he has to work late. He suggests Saturday afternoon instead."},
+{id:"el4",level:"A2",title:"Weather report",audio:"Demain matin, il fera froid avec de la neige dans le nord de la province. L’après-midi, le soleil reviendra et les températures monteront jusqu’à cinq degrés. Pensez à prendre un manteau chaud.",
+en:"Tomorrow morning it will be cold with snow in the north of the province. In the afternoon the sun will return and temperatures will rise to five degrees. Remember to take a warm coat.",
+q:"What will the weather be like tomorrow afternoon?",opts:["Snowy and cold","Sunny and milder","Rainy all day","Very hot"],a:1,why:"« le soleil reviendra » and temperatures rise to five degrees in the afternoon. The snow is only in the morning, in the north."},
+{id:"el5",level:"A2",title:"At the pharmacy",audio:"Bonjour, je cherche quelque chose pour le mal de gorge. — Vous avez de la fièvre ? — Non, seulement mal à la gorge depuis hier. — Alors prenez ces pastilles, trois fois par jour après les repas. Si ça continue après trois jours, voyez un médecin.",
+en:"Hello, I am looking for something for a sore throat. — Do you have a fever? — No, just a sore throat since yesterday. — Then take these lozenges, three times a day after meals. If it continues after three days, see a doctor.",
+q:"How often should the customer take the lozenges?",opts:["Once a day","Twice a day","Three times a day","Every three days"],a:2,why:"« trois fois par jour après les repas » — three times a day, after meals. Three days is when to see a doctor."},
+{id:"el6",level:"B1",title:"Changing an appointment",audio:"Bonjour, je vous appelle au sujet de mon rendez-vous de jeudi avec le docteur Martin. Je dois partir en déplacement professionnel, donc j’aimerais le reporter à la semaine prochaine, si possible mardi matin. — Mardi, il ne reste que quatorze heures. — Quatorze heures, ça me convient. Merci beaucoup.",
+en:"Hello, I am calling about my Thursday appointment with Dr Martin. I have to travel for work, so I would like to move it to next week, Tuesday morning if possible. — On Tuesday, only 2 p.m. is left. — Two o’clock suits me. Thank you very much.",
+q:"When is the new appointment?",opts:["Thursday morning","Tuesday morning","Tuesday at 2 p.m.","Next Thursday at 2 p.m."],a:2,why:"She asks for Tuesday morning, but only « quatorze heures » (2 p.m.) is available, and she accepts it. Always listen to the end of the exchange."},
+{id:"el7",level:"B1",title:"A colleague explains a delay",audio:"Le rapport n’est pas prêt parce que les chiffres de vente sont arrivés avec deux jours de retard. En plus, Sophie, qui devait vérifier les tableaux, est en congé cette semaine. Je compte terminer demain avant midi, sauf si le directeur demande d’autres changements.",
+en:"The report is not ready because the sales figures arrived two days late. Also, Sophie, who was supposed to check the tables, is on leave this week. I expect to finish tomorrow before noon, unless the director asks for more changes.",
+q:"What is the main reason the report is late?",opts:["The director changed it","The sales figures arrived late","Sophie refused to help","The office was closed"],a:1,why:"« les chiffres de vente sont arrivés avec deux jours de retard » is the first and main cause. Sophie being on leave makes it worse, but she did not refuse."},
+{id:"el8",level:"B1",title:"Radio interview: a new library",audio:"Notre nouvelle bibliothèque ouvre ses portes samedi. Les habitants pourront emprunter des livres, mais aussi utiliser des ordinateurs gratuitement et participer à des ateliers pour enfants chaque mercredi. Le maire espère que ce lieu deviendra le cœur du quartier.",
+en:"Our new library opens on Saturday. Residents will be able to borrow books, but also use computers for free and take part in children’s workshops every Wednesday. The mayor hopes this place will become the heart of the neighbourhood.",
+q:"What can residents do at the library besides borrow books?",opts:["Buy computers","Use computers free and join children’s workshops","Meet the mayor every Wednesday","Rent the building"],a:1,why:"« utiliser des ordinateurs gratuitement » and « des ateliers pour enfants chaque mercredi ». The mayor only hopes it becomes the heart of the neighbourhood."},
+{id:"el9",level:"B2",title:"Debate: working from home",audio:"Le télétravail présente des avantages évidents : moins de déplacements, plus de flexibilité. Cependant, plusieurs études montrent que l’isolement peut nuire à la motivation, surtout chez les jeunes employés qui ont besoin d’apprendre au contact de leurs collègues. La solution n’est donc ni le tout-bureau ni le tout-maison, mais un équilibre réfléchi.",
+en:"Remote work has obvious advantages: fewer commutes, more flexibility. However, several studies show that isolation can harm motivation, especially among young employees who need to learn alongside colleagues. The solution is therefore neither all-office nor all-home, but a considered balance.",
+q:"What position does the speaker defend?",opts:["Everyone should work from home","Remote work should be banned","A balanced mix of home and office","Young employees should not work"],a:2,why:"« ni le tout-bureau ni le tout-maison, mais un équilibre réfléchi » — neither extreme, a considered balance. B2 questions test the speaker’s overall position, not single details."},
+{id:"el10",level:"B2",title:"News: a city plants trees",audio:"La municipalité a annoncé hier la plantation de dix mille arbres d’ici 2030. Selon les responsables, ces arbres réduiront la chaleur en été et amélioreront la qualité de l’air. Certains habitants restent pourtant sceptiques : ils craignent que l’entretien de ces espaces verts coûte trop cher à la ville.",
+en:"The city council announced yesterday the planting of ten thousand trees by 2030. According to officials, these trees will reduce summer heat and improve air quality. Some residents remain sceptical, however: they fear that maintaining these green spaces will cost the city too much.",
+q:"Why are some residents sceptical?",opts:["They dislike trees","They worry about the maintenance cost","They want more parking","They doubt trees reduce heat"],a:1,why:"« ils craignent que l’entretien … coûte trop cher » — they fear the upkeep will be too expensive. Note the subjunctive after « craindre que », a classic B2 structure."}
+];
+var EXAM_READING = [
+{id:"er1",level:"A1",title:"Shop sign",text:"BOULANGERIE MARTIN\nOuvert du lundi au samedi\n7 h – 19 h\nFermé le dimanche",
+q:"When is the bakery closed?",opts:["On Saturday","On Sunday","At 7 a.m.","At midday"],a:1,why:"« Fermé le dimanche » — closed on Sunday. It opens Monday to Saturday, 7 a.m. to 7 p.m."},
+{id:"er2",level:"A1",title:"Text message",text:"Salut Léa ! Je suis devant le cinéma. Le film commence à 20 h. Tu arrives bientôt ? — Hugo",
+q:"Where is Hugo?",opts:["At home","In front of the cinema","At work","On the bus"],a:1,why:"« Je suis devant le cinéma » — I am in front of the cinema. Devant = in front of."},
+{id:"er3",level:"A2",title:"Email from a landlord",text:"Bonjour,\nJe vous écris au sujet de l’appartement. Le loyer passera de 950 $ à 990 $ par mois à partir du 1er septembre. Merci de me confirmer que vous acceptez ce changement avant le 15 août.\nCordialement, M. Roy",
+q:"What must the tenant do before 15 August?",opts:["Move out","Pay 990 dollars","Confirm acceptance of the rent increase","Sign a new lease"],a:2,why:"« Merci de me confirmer que vous acceptez ce changement avant le 15 août » — confirm acceptance before 15 August. The new rent starts 1 September."},
+{id:"er4",level:"A2",title:"Class advertisement",text:"Cours de natation pour adultes débutants\nPiscine municipale — mardi et jeudi, 18 h à 19 h\nPremier cours gratuit. Apportez un maillot et une serviette.\nInscription à l’accueil.",
+q:"What is free?",opts:["The swimsuit","The first lesson","Registration","The towel"],a:1,why:"« Premier cours gratuit » — the first lesson is free. You must bring your own swimsuit and towel."},
+{id:"er5",level:"A2",title:"Note on a door",text:"Chers voisins,\nSamedi, nous fêtons l’anniversaire de notre fille. Il y aura un peu de musique jusqu’à 22 h. Merci de votre compréhension, et vous êtes les bienvenus pour un morceau de gâteau !\nFamille Nguyen (appartement 4)",
+q:"Why did the family leave this note?",opts:["To complain about noise","To warn about a party and invite neighbours","To sell cake","To announce they are moving"],a:1,why:"They warn there will be music until 10 p.m. for their daughter’s birthday and invite neighbours for cake. A polite warning plus invitation."},
+{id:"er6",level:"B1",title:"Job advertisement",text:"Nous recherchons un assistant administratif pour notre bureau de Laval. Le candidat doit maîtriser le français et l’anglais, être organisé et à l’aise avec les outils informatiques. Une expérience de deux ans dans un poste semblable est souhaitée. Envoyez votre CV avant le 30 juin.",
+q:"Which requirement is only preferred, not essential?",opts:["Speaking French and English","Being organised","Two years of similar experience","Computer skills"],a:2,why:"« est souhaitée » means desired/preferred. The other items use « doit » (must), so they are essential. This must-vs-preferred distinction is a favourite B1 trap."},
+{id:"er7",level:"B1",title:"Museum notice",text:"En raison de travaux de rénovation, la salle des expositions temporaires sera fermée du 3 au 20 mars. Le reste du musée demeure ouvert aux heures habituelles. Les billets achetés en ligne pour cette période seront remboursés automatiquement.",
+q:"What happens to tickets bought online for 3–20 March?",opts:["They stay valid for a year","They are refunded automatically","Visitors must exchange them in person","They become more expensive"],a:1,why:"« seront remboursés automatiquement » — refunded automatically. Only the temporary-exhibition room closes; the rest stays open."},
+{id:"er8",level:"B1",title:"Short article: cycling to work",text:"De plus en plus d’employés choisissent le vélo pour aller au travail. Selon une enquête récente, la raison principale n’est pas l’écologie, mais le temps : en ville, le vélo est souvent plus rapide que la voiture aux heures de pointe. Les entreprises commencent donc à installer des douches et des stationnements sécurisés.",
+q:"According to the survey, why do most employees cycle?",opts:["For ecology","To save time","For exercise","Because parking is free"],a:1,why:"« la raison principale n’est pas l’écologie, mais le temps » — the main reason is time, not ecology. Watch for « ne… pas… mais » reversals."},
+{id:"er9",level:"B2",title:"Opinion piece: school start times",text:"Faire commencer les cours à neuf heures plutôt qu’à huit ne rendra pas les adolescents paresseux ; cela respectera simplement leur rythme de sommeil, décalé par nature. Les opposants craignent une fin de journée trop tardive, mais plusieurs écoles qui ont tenté l’expérience rapportent des élèves plus attentifs et moins d’absences.",
+q:"What is the author’s view?",opts:["Later starts make teenagers lazy","Later starts suit teenagers’ sleep and improve attention","Schools should end later","Absences are increasing"],a:1,why:"The author argues a 9 a.m. start respects teenagers’ shifted sleep rhythm, citing schools with more attentive students and fewer absences."},
+{id:"er10",level:"B2",title:"Report extract: local shops",text:"Si les grandes surfaces attirent par leurs prix, les commerces de proximité misent sur le service et la confiance. Or, la hausse des loyers menace ces petites entreprises, dont plusieurs ont fermé l’an dernier. Sans soutien municipal, avertissent les associations de commerçants, les rues principales risquent de perdre ce qui fait leur caractère.",
+q:"What threatens small local shops, according to the text?",opts:["Online shopping","Rising rents","Lack of customers","Poor service"],a:1,why:"« la hausse des loyers menace ces petites entreprises » — rising rents are the threat. Big stores’ prices are mentioned, but the danger named is rent."}
+];
+var EXAM_WRITING = [
+{id:"ew1",task:"Task 1 · Short message",words:[60,120],minutes:15,
+prompt:"Vous avez assisté à un cours de français gratuit dans votre quartier et vous voulez remercier l’organisatrice, Madame Bouchard. Écrivez-lui un message : remerciez-la, dites ce que vous avez aimé dans le cours, et posez une question sur les prochains cours.",
+promptEn:"You attended a free French class in your neighbourhood and want to thank the organiser, Madame Bouchard. Write her a message: thank her, say what you liked about the class, and ask a question about future classes.",
+skeleton:["Bonjour Madame Bouchard,","Je vous écris pour vous remercier de… (the class, her help)","J’ai particulièrement aimé… parce que…","J’aimerais savoir si… / Pourriez-vous me dire… ?","Merci encore pour votre temps. Cordialement, [votre nom]"],
+connectors:["d’abord","ensuite","parce que","grâce à","par exemple","enfin"],
+rubric:["All three points covered: thanks, what you liked, a question","Polite vous form throughout","Past tense for the class you attended (j’ai aimé, j’ai appris)","60–120 words, greeting and closing included","Accents checked: merci, français, bientôt"]},
+{id:"ew2",task:"Task 2 · Article or letter",words:[120,180],minutes:20,
+prompt:"Votre ville envisage de fermer la bibliothèque du quartier le dimanche pour économiser de l’argent. Écrivez un article pour le journal local : expliquez la situation, donnez votre opinion, et proposez une solution.",
+promptEn:"Your city plans to close the neighbourhood library on Sundays to save money. Write an article for the local newspaper: explain the situation, give your opinion, and propose a solution.",
+skeleton:["Title that states your angle","Introduction : La municipalité envisage de… (the facts)","À mon avis, cette décision… parce que… (your opinion + reason)","En revanche, je comprends que… (acknowledge the other side)","Une solution serait de… (your proposal)","Conclusion : En conclusion, il faut…"],
+connectors:["en effet","cependant","par conséquent","d’une part… d’autre part","à mon avis","en conclusion"],
+rubric:["Situation explained in your own words, not copied from the prompt","Clear opinion with at least two reasons","One concession (however…) before your proposal","A concrete solution, not just a complaint","120–180 words in clear paragraphs"]},
+{id:"ew3",task:"Task 3 · Opinion essay",words:[180,240],minutes:25,
+prompt:"« Les enfants devraient apprendre une deuxième langue dès l’école primaire. » Êtes-vous d’accord avec cette affirmation ? Donnez votre opinion en présentant des arguments et des exemples.",
+promptEn:"“Children should learn a second language from primary school.” Do you agree? Give your opinion with arguments and examples.",
+skeleton:["Introduction : De nos jours, la question de… se pose. Je pense que…","Premier argument : Tout d’abord, … Par exemple, …","Deuxième argument : De plus, … En effet, …","Limite : Certes, certains diront que… Cependant, …","Conclusion : En définitive, … (restate your position)"],
+connectors:["tout d’abord","de plus","en effet","certes… cependant","par exemple","en définitive"],
+rubric:["Position stated in the introduction and repeated in the conclusion","Two or three arguments, each with an example","One counter-argument answered, not ignored","Varied connectors, no sentence starting the same way twice","180–240 words; subjunctive after il faut que if you use it"]}
+];
+var EXAM_SPEAKING = [
+{id:"es1",task:"Task 1 · Talk about yourself",prep:0,speak:120,
+prompt:"Présentez-vous : votre nom, votre pays d’origine, votre travail ou vos études, votre famille, vos loisirs, et vos projets au Canada. L’examinateur peut vous poser quelques questions ensuite.",
+promptEn:"Introduce yourself: name, country of origin, work or studies, family, hobbies, and your plans in Canada. No preparation time in the real exam — this must be automatic.",
+frames:["Je m’appelle… et je viens de…","Je travaille comme… depuis… / Je suis étudiant(e) en…","Dans ma famille, il y a…","Pendant mon temps libre, j’aime…","J’apprends le français parce que je veux…","À l’avenir, j’aimerais…"]},
+{id:"es2",task:"Task 2 · Role play: get information",prep:120,speak:210,
+prompt:"Vous voulez inscrire votre enfant à un camp d’été. Vous téléphonez au centre de loisirs pour demander des informations : les dates, le prix, les activités, les repas, et ce qu’il faut apporter. Posez au moins cinq questions.",
+promptEn:"You want to enrol your child in a summer camp. You call the leisure centre to ask for information: dates, price, activities, meals, and what to bring. Ask at least five questions. Two minutes to prepare your questions, then speak.",
+frames:["Bonjour, je vous appelle pour avoir des informations sur…","Quelles sont les dates du camp ?","Combien ça coûte par semaine ?","Est-ce que les repas sont inclus ?","Qu’est-ce que mon enfant doit apporter ?","Merci beaucoup pour ces informations."]},
+{id:"es3",task:"Task 3 · Give your opinion",prep:0,speak:270,
+prompt:"« Il vaut mieux vivre dans une grande ville que dans un petit village. » Qu’en pensez-vous ? Donnez votre opinion avec des arguments et des exemples. L’examinateur défendra le point de vue contraire.",
+promptEn:"“It is better to live in a big city than in a small village.” What do you think? Give your opinion with arguments and examples. The examiner will argue the opposite — stay polite and hold your position.",
+frames:["À mon avis, … parce que…","Tout d’abord, … Par exemple, …","De plus, …","Je comprends votre point de vue, cependant…","Certes, … mais il ne faut pas oublier que…","En conclusion, je reste convaincu(e) que…"]}
+];
+
+if (!state.exam) state.exam = {};
+if (!state.mock) state.mock = null;
+
+function examLevelChip(level){ return '<span class="chip">' + esc(level) + "</span>"; }
+function renderExamList(kind){
+  var items = kind === "listening" ? EXAM_LISTENING : EXAM_READING;
+  var el = kind === "listening" ? $("#ex-listen-list") : $("#ex-read-list");
+  el.innerHTML = items.map(function(it, i){
+    var done = state.exam[it.id];
+    return '<button data-exam-' + kind + '="' + it.id + '" aria-pressed="' + (i === 0) + '">' +
+      '<span class="lvl">' + esc(it.level) + (done ? ' · <span class="tick">' + (done.correct ? "✓ correct" : "✓ tried") + "</span>" : "") + "</span>" +
+      '<span class="ttl">' + esc(it.title) + '</span><span class="sub">Question ' + (i + 1) + " of " + items.length + "</span></button>";
+  }).join("");
+  $all("[data-exam-" + kind + "]", el).forEach(function(b){
+    b.addEventListener("click", function(){
+      $all("[data-exam-" + kind + "]", el).forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      renderExamQuestion(kind, b.getAttribute("data-exam-" + kind));
+    });
+  });
+}
+function renderExamQuestion(kind, id){
+  var items = kind === "listening" ? EXAM_LISTENING : EXAM_READING;
+  var it = items.filter(function(x){ return x.id === id; })[0] || items[0];
+  var panel = kind === "listening" ? $("#ex-listen-panel") : $("#ex-read-panel");
+  var html = '<span class="meta" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">' +
+    esc(it.level) + " · " + (kind === "listening" ? "Listening" : "Reading") + "</span>";
+  html += '<h3 style="font-family:var(--serif);font-size:1.6rem;margin:4px 0 6px">' + esc(it.title) + "</h3>";
+  if (kind === "listening"){
+    html += '<div class="controls"><button class="btn accent" id="ex-play">▶&nbsp; Play recording</button>' +
+      '<button class="btn ghost" id="ex-stop">■&nbsp; Stop</button>' +
+      '<span class="voice-note">In the real exam you hear it once. Here, replay as much as you need while learning.</span></div>';
+  } else {
+    html += '<div class="q-text" lang="fr">' + esc(it.text) + "</div>";
+  }
+  html += '<div class="quiz-q"><p class="q">' + esc(it.q) + '</p><div class="opts">' +
+    it.opts.map(function(o, i){ return '<button data-ex-opt="' + i + '">' + esc(o) + "</button>"; }).join("") +
+    '</div><p class="why" role="status"></p></div><div id="ex-reveal"></div>';
+  panel.innerHTML = html;
+  if (kind === "listening"){
+    $("#ex-play", panel).addEventListener("click", function(){ speak(it.audio, 0.95); });
+    $("#ex-stop", panel).addEventListener("click", stopSpeak);
+  }
+  $all("[data-ex-opt]", panel).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var oi = Number(btn.getAttribute("data-ex-opt"));
+      $all("[data-ex-opt]", panel).forEach(function(b, bi){
+        b.disabled = true;
+        if (bi === it.a) b.classList.add("right");
+        else if (bi === oi) b.classList.add("wrong");
+      });
+      var why = $(".why", panel);
+      why.textContent = (oi === it.a ? "Correct. " : "Not quite. ") + it.why;
+      why.classList.add("show");
+      if (kind === "listening"){
+        $("#ex-reveal", panel).innerHTML = '<div class="transcript"><p class="line"><span class="who">Transcript</span><br><span class="f" lang="fr">' +
+          esc(it.audio) + '</span></p><p class="en">' + esc(it.en) + "</p></div>";
+      }
+      state.exam[it.id] = { correct: oi === it.a };
+      save(); renderExamList(kind);
+    });
+  });
+}
+$all(".exam-nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $all(".exam-nav button").forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    $all(".exam-pane").forEach(function(p){ p.classList.toggle("active", p.id === "pane-" + b.getAttribute("data-exam-pane")); });
+  });
+});
+renderExamList("listening"); renderExamQuestion("listening", EXAM_LISTENING[0].id);
+renderExamList("reading"); renderExamQuestion("reading", EXAM_READING[0].id);
+
+/* writing */
+var examTimers = {};
+function fmtTime(s){ return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function startTimer(key, seconds, el, doneText){
+  clearInterval(examTimers[key]);
+  var left = seconds;
+  el.textContent = fmtTime(left); el.classList.remove("low");
+  examTimers[key] = setInterval(function(){
+    left--;
+    if (left <= 0){ clearInterval(examTimers[key]); el.textContent = doneText; el.classList.add("low"); return; }
+    el.textContent = fmtTime(left);
+    if (left <= 30) el.classList.add("low");
+  }, 1000);
+}
+$("#ex-writing-list").innerHTML = EXAM_WRITING.map(function(w){
+  return '<div class="panel" style="margin-bottom:22px"><span class="meta" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">' +
+    esc(w.task) + " · " + w.words[0] + "–" + w.words[1] + " words · about " + w.minutes + ' min</span>' +
+    '<div class="q-text" lang="fr">' + esc(w.prompt) + "</div><p style=\"color:var(--ink-2)\">" + esc(w.promptEn) + "</p>" +
+    '<label style="font-weight:700;display:block;margin:14px 0 8px" for="write-' + w.id + '">Your answer</label>' +
+    '<textarea id="write-' + w.id + '" lang="fr" placeholder="Écrivez ici…"></textarea>' +
+    '<div class="controls"><span class="wordcount out" id="wc-' + w.id + '">0 words (target ' + w.words[0] + "–" + w.words[1] + ')</span>' +
+    '<button class="btn ghost" data-write-timer="' + w.id + '">Start ' + w.minutes + '-min timer</button>' +
+    '<span class="timer" id="wt-' + w.id + '">' + fmtTime(w.minutes * 60) + "</span></div>" +
+    "<h4 style=\"font-family:var(--serif);margin:20px 0 6px\">Answer skeleton</h4><div class=\"skeleton\">" +
+    w.skeleton.map(function(s){ return "<p lang=\"fr\">" + esc(s) + "</p>"; }).join("") + "</div>" +
+    "<p><b>Useful connectors:</b> <span lang=\"fr\">" + w.connectors.map(esc).join(" · ") + "</span></p>" +
+    "<h4 style=\"font-family:var(--serif);margin:20px 0 6px\">Self-check before you finish</h4><ul class=\"rubric\">" +
+    w.rubric.map(function(r){ return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></div>";
+}).join("");
+EXAM_WRITING.forEach(function(w){
+  var ta = $("#write-" + w.id);
+  ta.addEventListener("input", function(){
+    var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    var el = $("#wc-" + w.id);
+    var ok = n >= w.words[0] && n <= w.words[1];
+    el.textContent = n + " words (target " + w.words[0] + "–" + w.words[1] + ")" + (ok ? " ✓ in range" : n > w.words[1] ? " — too long, cut" : "");
+    el.className = "wordcount " + (ok ? "ok" : "out");
+  });
+});
+$all("[data-write-timer]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var w = EXAM_WRITING.filter(function(x){ return x.id === b.getAttribute("data-write-timer"); })[0];
+    startTimer("w-" + w.id, w.minutes * 60, $("#wt-" + w.id), "Time up");
+  });
+});
+
+/* speaking */
+$("#ex-speaking-list").innerHTML = EXAM_SPEAKING.map(function(s){
+  return '<div class="panel" style="margin-bottom:22px"><span class="meta" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">' +
+    esc(s.task) + (s.prep ? " · " + Math.round(s.prep / 60) + " min preparation" : " · no preparation") +
+    " · speak about " + (s.speak % 60 === 0 ? (s.speak / 60) + " min" : Math.floor(s.speak / 60) + " min " + (s.speak % 60) + " s") + "</span>" +
+    '<div class="q-text" lang="fr">' + esc(s.prompt) + "</div><p style=\"color:var(--ink-2)\">" + esc(s.promptEn) + "</p>" +
+    '<div class="controls">' +
+    (s.prep ? '<button class="btn ghost" data-prep-timer="' + s.id + '">Start preparation timer</button>' : "") +
+    '<button class="btn accent" data-speak-timer="' + s.id + '">Start speaking timer</button>' +
+    '<span class="timer" id="st-' + s.id + '">' + fmtTime(s.speak) + "</span></div>" +
+    "<h4 style=\"font-family:var(--serif);margin:20px 0 6px\">Phrase frames</h4><div class=\"preset-grid\">" +
+    s.frames.map(function(f){ return '<button data-speak="' + encodeURIComponent(f) + '"><span class="f" lang="fr">' + esc(f) + '</span><span class="e">Tap to hear it, then say it yourself</span></button>'; }).join("") +
+    "</div></div>";
+}).join("");
+$all("[data-prep-timer]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var s = EXAM_SPEAKING.filter(function(x){ return x.id === b.getAttribute("data-prep-timer"); })[0];
+    startTimer("s-" + s.id, s.prep, $("#st-" + s.id), "Prepare done — speak!");
+  });
+});
+$all("[data-speak-timer]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var s = EXAM_SPEAKING.filter(function(x){ return x.id === b.getAttribute("data-speak-timer"); })[0];
+    startTimer("s-" + s.id, s.speak, $("#st-" + s.id), "Time up");
+  });
+});
+
+/* mock test */
+var mock = null;
+function mockBand(pct){
+  if (pct >= 85) return "Around B2 / NCLC 7 territory on this mini-test. Keep going: full papers and timed writing next.";
+  if (pct >= 65) return "Around B1+ / NCLC 5–6 territory. The B2 questions are where marks are hiding.";
+  if (pct >= 45) return "Around A2–B1 / NCLC 4–5 territory. Solid base: daily listening will move this fastest.";
+  return "Around A1–A2 territory. That is a normal starting point. Work the roadmap stages in order and retake this in a few weeks.";
+}
+function renderMockHome(){
+  var best = state.mock;
+  $("#ex-mock-panel").innerHTML =
+    '<h3 style="font-family:var(--serif);font-size:1.6rem;margin:0 0 6px">Mini mock test</h3>' +
+    "<p>Twenty original questions in TCF format: ten listening, ten reading, A1 to B2, in <b>25 minutes</b>. No feedback until the end, like the real thing. Your best score is saved on this device.</p>" +
+    (best ? "<p><b>Best so far:</b> " + best.score + " / " + best.total + " (" + best.pct + "%)</p>" : "") +
+    '<div class="btn-row"><button class="btn accent" id="mock-start">Start mock test</button></div>';
+  $("#mock-start").addEventListener("click", startMock);
+}
+function startMock(){
+  var qs = EXAM_LISTENING.map(function(it){ return { kind:"listening", it:it }; })
+    .concat(EXAM_READING.map(function(it){ return { kind:"reading", it:it }; }));
+  mock = { qs:qs, pos:0, answers:{}, left:25 * 60 };
+  clearInterval(examTimers.mock);
+  examTimers.mock = setInterval(function(){
+    if (!mock) { clearInterval(examTimers.mock); return; }
+    mock.left--;
+    var el = $("#mock-timer");
+    if (el){ el.textContent = fmtTime(Math.max(mock.left, 0)); if (mock.left <= 60) el.classList.add("low"); }
+    if (mock.left <= 0) finishMock();
+  }, 1000);
+  renderMockQ();
+}
+function renderMockQ(){
+  var cur = mock.qs[mock.pos], it = cur.it;
+  var html = '<div class="mock-meta"><span><b>Question ' + (mock.pos + 1) + " / " + mock.qs.length + "</b></span>" +
+    examLevelChip(it.level) + "<span>" + (cur.kind === "listening" ? "Listening" : "Reading") + '</span>' +
+    '<span>Time left <span class="timer" id="mock-timer" style="font-size:1.15rem">' + fmtTime(Math.max(mock.left, 0)) + "</span></span></div>";
+  html += '<h3 style="font-family:var(--serif);font-size:1.45rem;margin:0 0 6px">' + esc(it.title) + "</h3>";
+  if (cur.kind === "listening"){
+    html += '<div class="controls"><button class="btn accent" id="mock-play">▶&nbsp; Play recording</button>' +
+      '<span class="voice-note">Once is exam-real. Replay only if your device voice glitched.</span></div>';
+  } else {
+    html += '<div class="q-text" lang="fr">' + esc(it.text) + "</div>";
+  }
+  html += '<div class="quiz-q"><p class="q">' + esc(it.q) + '</p><div class="opts">' +
+    it.opts.map(function(o, i){
+      return '<button data-mock-opt="' + i + '"' + (mock.answers[mock.pos] === i ? ' class="right"' : "") + ">" + esc(o) + "</button>";
+    }).join("") + "</div></div>";
+  html += '<div class="btn-row">' +
+    (mock.pos > 0 ? '<button class="btn ghost" id="mock-prev">← Previous</button>' : "") +
+    (mock.pos < mock.qs.length - 1
+      ? '<button class="btn" id="mock-next">Next →</button>'
+      : '<button class="btn accent" id="mock-finish">Finish and see score</button>') +
+    '<button class="btn ghost" id="mock-quit">Abandon test</button></div>';
+  $("#ex-mock-panel").innerHTML = html;
+  if (cur.kind === "listening"){
+    $("#mock-play").addEventListener("click", function(){ speak(it.audio, 0.95); });
+  }
+  $all("[data-mock-opt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      mock.answers[mock.pos] = Number(b.getAttribute("data-mock-opt"));
+      renderMockQ();
+    });
+  });
+  var prev = $("#mock-prev"); if (prev) prev.addEventListener("click", function(){ mock.pos--; renderMockQ(); });
+  var next = $("#mock-next"); if (next) next.addEventListener("click", function(){ mock.pos++; renderMockQ(); });
+  var fin = $("#mock-finish"); if (fin) fin.addEventListener("click", finishMock);
+  $("#mock-quit").addEventListener("click", function(){
+    clearInterval(examTimers.mock); mock = null; stopSpeak(); renderMockHome();
+  });
+}
+function finishMock(){
+  if (!mock) return;
+  clearInterval(examTimers.mock); stopSpeak();
+  var score = mock.qs.reduce(function(n, cur, i){ return n + (mock.answers[i] === cur.it.a ? 1 : 0); }, 0);
+  var total = mock.qs.length, pct = Math.round(100 * score / total);
+  if (!state.mock || pct > state.mock.pct) state.mock = { score:score, total:total, pct:pct };
+  mock.qs.forEach(function(cur, i){ state.exam[cur.it.id] = { correct: mock.answers[i] === cur.it.a }; });
+  save(); renderExamList("listening"); renderExamList("reading");
+  var review = mock.qs.map(function(cur, i){
+    var it = cur.it, ok = mock.answers[i] === it.a;
+    return '<div class="mistake"><b>' + (i + 1) + ". " + esc(it.title) + "</b> (" + esc(it.level) + ", " + cur.kind + ") — " +
+      (ok ? '<span style="color:var(--good);font-weight:700">✓ correct</span>' : '<span style="color:var(--bad);font-weight:700">✗ correct answer: ' + esc(it.opts[it.a]) + "</span>") +
+      "<p>" + esc(it.why) + "</p></div>";
+  }).join("");
+  $("#ex-mock-panel").innerHTML =
+    '<h3 style="font-family:var(--serif);font-size:1.7rem;margin:0 0 6px">Score: ' + score + " / " + total + " (" + pct + "%)</h3>" +
+    "<p>" + esc(mockBand(pct)) + "</p><p style=\"color:var(--ink-2)\">Rough guide only: the real TCF has 39 questions per paper climbing to C2, so treat this as a progress check, not a prediction.</p>" +
+    '<div class="btn-row" style="margin-bottom:24px"><button class="btn accent" id="mock-again">Retake mock test</button></div>' +
+    "<h4 style=\"font-family:var(--serif)\">Review every question</h4>" + review;
+  mock = null;
+  $("#mock-again").addEventListener("click", startMock);
+}
+renderMockHome();
+
 
 /* ============================== INIT ============================== */
 renderRoad();
@@ -1357,7 +1741,7 @@ renderCard();
 renderRoutine();
 renderStats();
 var startView = (location.hash || "").replace("#", "");
-if (["roadmap","listening","speak","notebook"].indexOf(startView) !== -1 && startView !== "roadmap") {
+if (["roadmap","listening","speak","notebook","exam"].indexOf(startView) !== -1 && startView !== "roadmap") {
   showView(startView);
 }
 </script>

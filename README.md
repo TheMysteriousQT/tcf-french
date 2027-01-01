@@ -18,12 +18,21 @@ listening, reading, speaking, and writing.
 - **Pronunciation studio** — type or paste any French text and hear it read
   aloud. Pick a French voice, slow it down to 0.5× or speed it up to 1.5×,
   and use the preset phrases for the three TCF speaking tasks.
+- **Past Questions practice** — original exam-style practice in the TCF
+  Canada format: 10 listening questions (A1–B2, played with your device's
+  French voice, transcript and explanation after answering), 10 reading
+  questions, the three writing tasks with word counter, timer, answer
+  skeletons and self-check rubrics, the three speaking tasks with exam
+  timers and phrase frames, and a timed 20-question mini mock test with a
+  score mapped roughly to CEFR/NCLC bands. **These are original practice
+  questions written for this site, not real TCF past papers** — actual exam
+  questions belong to France Éducation international.
 - **Practice notebook** — false friends, common English-speaker mistakes, a
   verb and tense quick reference, 28 flip flashcards with spaced review, and a
   daily routine tracker.
 
-Progress — completed stages, quiz scores, listening drills, flashcards, and the
-daily routine — is saved in your browser's `localStorage`, so it stays on your
+Progress — completed stages, quiz scores, listening drills, exam practice,
+mock-test best score, flashcards, and the daily routine — is saved in your browser's `localStorage`, so it stays on your
 device. No account, no tracking.
 
 ## About the audio
